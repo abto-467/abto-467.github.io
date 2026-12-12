@@ -37,10 +37,9 @@
     --glass-bg:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 46%,rgba(255,255,255,.06));
     --glass-bg-strong:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
     --glass-blur:blur(0px) saturate(160%);
-    --glass-shadow:0 18px 50px rgba(38,66,150,.10),0 2px 10px rgba(38,66,150,.03),
-                   0 0 40px rgba(130,180,255,.08),
-                   inset 0 22px 36px -28px rgba(255,255,255,.40),
-                   var(--glass-inner);
+    --glass-shadow:0 18px 46px rgba(38,66,150,.11),
+                   inset 0 18px 32px -24px rgba(255,255,255,.58),
+                   inset 10px 12px 24px -20px rgba(132,178,255,.28);
 
     --glass-rim:linear-gradient(140deg,
       rgba(158,200,255,.40) 0%,
@@ -170,12 +169,15 @@
   }
 
 
-  [data-theme="dark"] .orb{filter:blur(96px);opacity:.52}
-  [data-theme="dark"] .orb.o1{background:#7b3cff;opacity:.56}
-  [data-theme="dark"] .orb.o2{background:#ff3fd0;opacity:.42}
-  [data-theme="dark"] .orb.o3{background:#a04bff;opacity:.46}
-  [data-theme="dark"] .orb.o4{background:#4a6bff;opacity:.34}
-  [data-theme="dark"] .orb.o5{background:#c44bff;opacity:.38}
+  [data-theme="dark"] .orb{opacity:.52;padding:160px;margin:-160px}
+  [data-theme="dark"] .orb.o1{--orb-c:123,60,255;opacity:.56}
+  [data-theme="dark"] .orb.o2{--orb-c:255,63,208;opacity:.42}
+  [data-theme="dark"] .orb.o3{--orb-c:160,75,255;opacity:.46}
+  [data-theme="dark"] .orb.o4{--orb-c:74,107,255;opacity:.34}
+  [data-theme="dark"] .orb.o5{--orb-c:196,75,255;opacity:.38}
+  [data-theme="dark"] header.scrolled::before{
+    background:linear-gradient(180deg,rgba(11,13,20,.72) 0%,rgba(11,13,20,.28) 58%,transparent 100%);
+  }
   [data-theme="dark"] header.scrolled nav{
     background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
   }
@@ -222,6 +224,9 @@
 
 
   [data-theme="dark"] nav{box-shadow:0 12px 38px rgba(0,0,0,.42),var(--glass-glow),var(--glass-inner)}
+  [data-theme="dark"] header.scrolled::before{
+    background:linear-gradient(180deg,rgba(11,13,20,.72) 0%,rgba(11,13,20,.28) 58%,transparent 100%);
+  }
   [data-theme="dark"] header.scrolled nav{box-shadow:0 18px 48px rgba(0,0,0,.50),var(--glass-glow),var(--glass-inner)}
   [data-theme="dark"] .dock{box-shadow:0 16px 46px rgba(0,0,0,.48),var(--glass-glow),var(--glass-inner)}
   [data-theme="dark"] .dock .blob{box-shadow:0 10px 26px rgba(0,0,0,.45),var(--glass-glow),var(--glass-inner)}
@@ -278,13 +283,23 @@
     content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 30%,rgba(255,255,255,.10));
   }
-  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.60;will-change:transform}
-  .orb.o1{width:520px;height:520px;background:#9dc0ff;top:-180px;left:-140px;animation:drift-a 24s var(--ease) infinite}
-  .orb.o2{width:420px;height:420px;background:#a9ece0;top:40px;right:-120px;opacity:.66;animation:drift-b 30s var(--ease) infinite}
-  .orb.o3{width:480px;height:480px;background:#ffc9de;bottom:-160px;left:8%;opacity:.56;animation:drift-c 27s var(--ease) infinite}
-  .orb.o4{width:360px;height:360px;background:#cbc2ff;top:52%;right:6%;opacity:.55;animation:drift-b 34s var(--ease) infinite reverse}
+  .orb{
+    position:absolute;border-radius:50%;opacity:.60;will-change:transform;
+    padding:140px;margin:-140px;box-sizing:content-box;
+    background:radial-gradient(closest-side,
+      rgba(var(--orb-c),1) 0%,
+      rgba(var(--orb-c),.94) 30%,
+      rgba(var(--orb-c),.68) 52%,
+      rgba(var(--orb-c),.30) 72%,
+      rgba(var(--orb-c),.08) 88%,
+      rgba(var(--orb-c),0) 100%);
+  }
+  .orb.o1{width:520px;height:520px;--orb-c:157,192,255;top:-180px;left:-140px;animation:drift-a 24s var(--ease) infinite}
+  .orb.o2{width:420px;height:420px;--orb-c:169,236,224;top:40px;right:-120px;opacity:.66;animation:drift-b 30s var(--ease) infinite}
+  .orb.o3{width:480px;height:480px;--orb-c:255,201,222;bottom:-160px;left:8%;opacity:.56;animation:drift-c 27s var(--ease) infinite}
+  .orb.o4{width:360px;height:360px;--orb-c:203,194,255;top:52%;right:6%;opacity:.55;animation:drift-b 34s var(--ease) infinite reverse}
 
-  .orb.o5{width:600px;height:600px;background:#a6c4ff;top:26%;left:24%;opacity:.40;animation:drift-c 38s var(--ease) infinite reverse}
+  .orb.o5{width:600px;height:600px;--orb-c:166,196,255;top:26%;left:24%;opacity:.40;animation:drift-c 38s var(--ease) infinite reverse}
   @keyframes drift-a{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(50px,-36px,0) scale(1.09)}}
   @keyframes drift-b{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-44px,42px,0) scale(.94)}}
   @keyframes drift-c{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(36px,-48px,0) scale(1.06)}}
@@ -375,15 +390,16 @@
   header{position:sticky;top:0;z-index:60;padding:16px 0;pointer-events:none}
 
   header::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:150px;
+    content:"";position:absolute;left:0;right:0;top:0;height:96px;
     opacity:0;transition:opacity .3s var(--ease);
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.58) 46%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.58) 46%,transparent 100%);
+    background:linear-gradient(180deg,rgba(236,239,250,.68) 0%,rgba(236,239,250,.26) 58%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.62) 52%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.62) 52%,transparent 100%);
   }
   header.scrolled::before{
     opacity:1;
-    -webkit-backdrop-filter:blur(10px) saturate(165%);
-    backdrop-filter:blur(10px) saturate(165%);
+    -webkit-backdrop-filter:blur(6px) saturate(140%);
+    backdrop-filter:blur(6px) saturate(140%);
   }
   nav{
     position:relative;
@@ -1715,7 +1731,7 @@
     k   : 5,         // 指数陡度：fall = e^(k·(t−1))。越大边缘"变化率"越高（t=1 边缘、t=0 带宽外）
     band: .45,       // 折射带宽 = 短边的比例，夹在 10~40px；带宽给足，陡峭的边缘带才看得见
     sat : 1.4,       // 折射后的饱和度补偿
-    mapMax: 96,      // 位移图的像素上限：平滑透镜渐变双线性放大后观感一致，进一步降低纹理采样开销
+    mapMax: 64,      // 位移图的像素上限：平滑透镜渐变经 GPU 双线性采样放大后观感一致，建图与显存开销降至 1/7
                      // 176 拉伸回面板尺寸后看不出差别，但逐像素算图的开销按面积降到 1/3、
                      // PNG 编码也小得多 —— 这是"加载时卡顿"的主要来源
     budget: 6,       // 每帧最多花多少毫秒建图（第 38 轮从 8 收紧）：单张图变便宜之后，
@@ -1802,8 +1818,7 @@
     function filterXml(push){
       var sG = (push * 2).toFixed(2);
       return '<feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + sG + '" xChannelSelector="R" yChannelSelector="G" result="dG"/>' +
-        '<feColorMatrix in="dG" type="saturate" values="' + GLASS_FX.sat + '"/>';
+        '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + sG + '" xChannelSelector="R" yChannelSelector="G"/>';
     }
 
 
@@ -1824,11 +1839,14 @@
       return cache[key];
     }
 
+    var visMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+    var gVisIo = null;
     function apply(el){
       var w = el.offsetWidth, h = el.offsetHeight;
       if(w < 10 || h < 10) return;
       var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
       var ref = ensureFilter(w, h, r);
+      if(visMap) visMap.set(el, ref);
       if(el.style.backdropFilter !== ref){
         el.style.webkitBackdropFilter = ref;
         el.style.backdropFilter = ref;
@@ -1852,7 +1870,43 @@
       if(!qRaf) qRaf = requestAnimationFrame(pump);
     }
     function run(){
-      enqueue([].slice.call(document.querySelectorAll(GLASS_FX.sel)));
+      var els = [].slice.call(document.querySelectorAll(GLASS_FX.sel));
+      if(typeof IntersectionObserver !== 'undefined' && visMap){
+        if(!gVisIo){
+          gVisIo = new IntersectionObserver(function(entries){
+            for(var k = 0; k < entries.length; k++){
+              var en = entries[k], el = en.target;
+              if(en.isIntersecting){
+                var cached = visMap.get(el);
+                if(cached){
+                  if(el.style.backdropFilter !== cached){
+                    el.style.webkitBackdropFilter = cached;
+                    el.style.backdropFilter = cached;
+                  }
+                }else{
+                  enqueue([el]);
+                }
+              }else{
+                if(el.style.backdropFilter){
+                  el.style.webkitBackdropFilter = '';
+                  el.style.backdropFilter = '';
+                }
+              }
+            }
+          }, { rootMargin: '160px 0px' });
+        }
+        for(var j = 0; j < els.length; j++){
+          var el = els[j];
+          if(el.tagName === 'NAV' || el.classList.contains('dock')){
+            enqueue([el]);
+          }else{
+            gVisIo.observe(el);
+            if(visMap.has(el) && el.style.backdropFilter) enqueue([el]);
+          }
+        }
+      }else{
+        enqueue(els);
+      }
     }
 
 
@@ -1889,7 +1943,7 @@
       for(var m = 0; m < els.length; m++) gIo.observe(els[m]);
     }
     var lastY = window.pageYOffset;
-    var v = 0, cur = 0, raf = 0;
+    var v = 0, cur = 0, lastCur = -1, raf = 0;
 
     function tick(){
       raf = 0;
@@ -1898,16 +1952,20 @@
       lastY = y;
       var s = Math.min(Math.abs(v) / 34, 1) * .05;   // 目标形变量：最快时约 5% 拉伸
       cur += (s - cur) * .18;                        // 形变量自身再缓一层，起步收尾都软
-      var sx = (1 - cur * .55).toFixed(5),
-          sy = (1 + cur).toFixed(5);
-      for(var i = 0; i < vis.length; i++){
-        vis[i].style.scale = sx + ' ' + sy;
+      if(Math.abs(cur - lastCur) > .0004){
+        lastCur = cur;
+        var sx = (1 - cur * .55).toFixed(4),
+            sy = (1 + cur).toFixed(4);
+        var val = sx + ' ' + sy;
+        for(var i = 0; i < vis.length; i++){
+          vis[i].style.scale = val;
+        }
       }
       if(s > .0008 || cur > .0008){
         raf = requestAnimationFrame(tick);
       }else{
 
-        cur = 0; v = 0;
+        cur = 0; v = 0; lastCur = -1;
         for(var j = 0; j < els.length; j++) els[j].style.scale = '';
       }
     }
