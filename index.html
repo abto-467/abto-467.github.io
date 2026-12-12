@@ -292,6 +292,7 @@
   /* ---------- 玻璃基类 ---------- */
   .glass{
     position:relative;
+    contain:layout style;
     background:var(--glass-bg);
     -webkit-backdrop-filter:var(--glass-blur);
     backdrop-filter:var(--glass-blur);
@@ -381,8 +382,8 @@
   }
   header.scrolled::before{
     opacity:1;
-    -webkit-backdrop-filter:blur(16px) saturate(180%);
-    backdrop-filter:blur(16px) saturate(180%);
+    -webkit-backdrop-filter:blur(10px) saturate(165%);
+    backdrop-filter:blur(10px) saturate(165%);
   }
   nav{
     position:relative;
@@ -1250,7 +1251,7 @@
     var pCount = 0;
     var pHx, pHy, pTx, pTy, pX, pY, pRx, pRy, pWx, pWy, pWd, pWd2, pFk, pRr, pPh, pPh2, pFr, pFr2, pPi;
     var pmx = -1e4, pmy = -1e4, ptrActive = false;   
-    var titleRect = null, rectT = 0, heroTop = 0, heroH = 1;
+    var titleRect = null, rectT = 0, rectY = 0, heroTop = 0, heroH = 1;
     var titleOy = 0;
     var rafId = 0, t0 = 0, spread01 = 0, ready = false, rebuildTimer = 0;
     var settled = false, wasNearAbto = false;
@@ -1450,7 +1451,7 @@
       var hb = hero.getBoundingClientRect();
       heroTop = hb.top + (window.pageYOffset || document.documentElement.scrollTop);
       heroH   = hb.height;
-      titleRect = hr; rectT = now();
+      titleRect = hr; rectT = now(); rectY = window.pageYOffset || document.documentElement.scrollTop;
 
       if(s2raf) cancelAnimationFrame(s2raf);
       s2raf = requestAnimationFrame(function(){
@@ -1536,7 +1537,11 @@
 
     function liveRect(){
       var t = now();
-      if(!titleRect || t - rectT > 120){ titleRect = h1.getBoundingClientRect(); rectT = t; }
+      if(!titleRect || t - rectT > 250){
+        titleRect = h1.getBoundingClientRect();
+        rectT = t;
+        rectY = window.pageYOffset || document.documentElement.scrollTop;
+      }
       return titleRect;
     }
 
@@ -1553,7 +1558,7 @@
       if(p > 1) p = 1;
 
       var lr = liveRect();
-      var homeDy = (lr.top + lr.height/2) - titleOy;
+      var homeDy = (lr.top + lr.height/2) - titleOy - (y - rectY);
 
       var want = (hover || t < TITLE_FX.hold) ? 0 : 1;
 
@@ -1654,7 +1659,8 @@
 
     function setHover(x, y){
       var r = liveRect();
-      hover = !!r && x > r.left-24 && x < r.right+24 && y > r.top-24 && y < r.bottom+24;
+      var dy = (window.pageYOffset || document.documentElement.scrollTop) - rectY;
+      hover = !!r && x > r.left-24 && x < r.right+24 && y > (r.top-dy)-24 && y < (r.bottom-dy)+24;
     }
     window.addEventListener('pointermove', function(e){
       pmx = e.clientX; pmy = e.clientY; ptrActive = true;
@@ -1686,7 +1692,10 @@
         loop();
       },
       refreshRect: function(){
-        if(ready){ titleRect = null; loop(); }
+        if(!ready) return;
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        if(settled && (y - heroTop) >= heroH * TITLE_FX.scrollSpan) return;
+        loop();
       }
     };
   })();
@@ -1706,7 +1715,7 @@
     k   : 5,         // 指数陡度：fall = e^(k·(t−1))。越大边缘"变化率"越高（t=1 边缘、t=0 带宽外）
     band: .45,       // 折射带宽 = 短边的比例，夹在 10~40px；带宽给足，陡峭的边缘带才看得见
     sat : 1.4,       // 折射后的饱和度补偿
-    mapMax: 176,     // 位移图的像素上限（第 38 轮从 300 降）：位移场是极平滑的渐变，
+    mapMax: 96,      // 位移图的像素上限：平滑透镜渐变双线性放大后观感一致，进一步降低纹理采样开销
                      // 176 拉伸回面板尺寸后看不出差别，但逐像素算图的开销按面积降到 1/3、
                      // PNG 编码也小得多 —— 这是"加载时卡顿"的主要来源
     budget: 6,       // 每帧最多花多少毫秒建图（第 38 轮从 8 收紧）：单张图变便宜之后，
@@ -2126,19 +2135,25 @@
     if(on) bumpTimer = setTimeout(function(){ bumpBlob(false); }, 360);
   }
 
+  var lastBW = 0, lastBH = 0, lastBR = '';
   function placeBlob(x, y, w, h, r){
     var dx = lastBX === null ? 0 : x - lastBX;
     var dy = lastBY === null ? 0 : y - lastBY;
     var d  = Math.sqrt(dx * dx + dy * dy);
 
     blobX = x; blobY = y;
-    blob.style.width  = w + 'px';
-    blob.style.height = h + 'px';
-    blob.style.borderRadius = r;
+    if(w !== lastBW || h !== lastBH || r !== lastBR){
+      lastBW = w; lastBH = h; lastBR = r;
+      blob.style.width  = w + 'px';
+      blob.style.height = h + 'px';
+      blob.style.borderRadius = r;
+      if(tint){
+        tint.style.width  = w + 'px';
+        tint.style.height = h + 'px';
+        tint.style.borderRadius = r;
+      }
+    }
     if(tint){
-      tint.style.width  = w + 'px';
-      tint.style.height = h + 'px';
-      tint.style.borderRadius = r;
       tint.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
       tintInner.style.transform = 'translate3d(' + (-x) + 'px,' + (-y) + 'px,0)';
     }
@@ -2192,7 +2207,7 @@
   }
 
 
-  var dockAnchors = [];
+  var dockAnchors = [], dockMetrics = [];
 
   var pinnedSec = null;
   function findDock(sec){
@@ -2208,6 +2223,13 @@
   function buildDockAnchors(){
     var vh = window.innerHeight;
     var max = Math.max(0, document.documentElement.scrollHeight - vh);
+    dockMetrics = dockLinks.map(function(a){
+      return {
+        x: a.offsetLeft, y: a.offsetTop,
+        w: a.offsetWidth, h: a.offsetHeight,
+        r: getComputedStyle(a).borderRadius
+      };
+    });
     dockAnchors = dockLinks.map(function(a){
       var el = a.dataset.sec === 'top' ? null : document.getElementById(a.dataset.sec);
       return el ? Math.max(0, el.offsetTop - vh * .34) : 0;
@@ -2229,7 +2251,7 @@
       }
       pinnedSec = null;
     }
-    if(!dockAnchors.length) buildDockAnchors();
+    if(!dockAnchors.length || !dockMetrics.length) buildDockAnchors();
     var y = pageY, pos = n - 1;
     if(y <= dockAnchors[0]){
       pos = 0;
@@ -2242,11 +2264,10 @@
     var i0 = Math.floor(pos), f = pos - i0;
     if(i0 >= n-1){ i0 = n-2; f = 1; }
     if(i0 < 0){ i0 = 0; f = 0; }
-    var p0 = dockLinks[i0], p1 = dockLinks[i0+1];
-    placeBlob(p0.offsetLeft + (p1.offsetLeft - p0.offsetLeft) * f,
-              p0.offsetTop  + (p1.offsetTop  - p0.offsetTop ) * f,
-              p0.offsetWidth, p0.offsetHeight,
-              getComputedStyle(p0).borderRadius);
+    var m0 = dockMetrics[i0], m1 = dockMetrics[i0+1];
+    placeBlob(m0.x + (m1.x - m0.x) * f,
+              m0.y + (m1.y - m0.y) * f,
+              m0.w, m0.h, m0.r);
   }
   function setActive(sec){
     if(sec === active) return;
