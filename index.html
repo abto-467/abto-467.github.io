@@ -8,8 +8,7 @@
 <meta name="theme-color" content="#f4f6fb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232f6bff'/%3E%3C/svg%3E">
 <script>
-/* 主题必须在样式生效前（首帧绘制前）就定下来，否则会先闪一帧浅色再变暗。
-   规则：本地记住的选择 > 浅色（默认就是浅色，站点的原版观感，不跟随系统）。 */
+
 (function(){
   var d = document.documentElement, t = null;
   try{ t = localStorage.getItem('abto-theme'); }catch(e){}
@@ -42,32 +41,28 @@
                    0 0 40px rgba(130,180,255,.08),
                    inset 0 22px 36px -28px rgba(255,255,255,.40),
                    var(--glass-inner);
-    /* 定向折射边：一条 140° 的冷光渐变。**整条只有冷色/无色，不许出现暖色/粉色** ——
-       第 10 轮那版右下角用了高 alpha 的暖粉，在浅底上会被看成"一圈红框"（用户投诉两次）。
-       两端仍给一点颜色（.40/.20），保留"光穿过玻璃被拆开"的意思，中间几乎无色。 */
+
     --glass-rim:linear-gradient(140deg,
       rgba(158,200,255,.40) 0%,
       rgba(214,234,255,.14) 26%,
       rgba(255,255,255,.06) 54%,
       rgba(255,255,255,.10) 78%,
       rgba(196,222,255,.20) 100%);
-    /* 边缘的"厚度"：一圈极淡的漫射内光晕，加一道朝内的冷色折射（上/左）。
-       同样不放暖色。 */
+
     --glass-inner:inset 0 0 30px -22px rgba(255,255,255,.55),
                   inset 10px 12px 24px -20px rgba(132,178,255,.28);
-    /* 光晕：本体的冷光 + 左上那一抹冷色，让玻璃外面也有一点棱镜感 */
+
     --glass-glow:0 0 44px rgba(130,180,255,.09),
                  -10px -12px 30px -26px rgba(132,178,255,.24);
 
     --radius:24px;
     --maxw:1160px;
 
-    /* 动效曲线 */
+
     --spring:cubic-bezier(.22,1,.36,1);
     --ease:cubic-bezier(.4,0,.2,1);
 
-    /* 新组件（工具按钮 / 命令面板）用的两层薄色膜：
-       --film 悬停与图标底 | --film-2 选中项 */
+
     --film:rgba(21,24,31,.055);
     --film-2:rgba(47,107,255,.10);
   }
@@ -78,7 +73,7 @@
      ★ 底色只在下面这一个 --bg 上，想换"近纯黑"就改这一行（#0e1116 → #06070a）。 */
   [data-theme="dark"]{
     color-scheme:dark;
-    /* 底色比之前再深一档：霓虹要有"黑"才亮得起来（换近纯黑仍只改这一行） */
+
     --bg:#0b0d14;
 
     --ink:#eceffa;
@@ -94,14 +89,14 @@
     --neon-a1:160,107,255;
     --neon-a2:255,107,214;
 
-    /* 强调色在暗色下也跟霓虹走：链接 / Dock 高亮 / 序号短线 / 进度条 / logo 圆点 */
+
     --accent:#a06bff;
     --accent-2:#ff6bd6;
     --accent-3:#7b5cff;
 
     --glass-bg:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 46%,rgba(255,255,255,.06));
     --glass-bg-strong:linear-gradient(150deg,rgba(255,255,255,.145),rgba(255,255,255,.05) 55%,rgba(255,255,255,.095));
-    /* 每块玻璃常驻一层很淡的紫光晕 —— 霓虹城市里玻璃是"被灯照着的" */
+
     --glass-shadow:0 18px 50px rgba(0,0,0,.52),0 2px 10px rgba(0,0,0,.34),
                    0 0 54px rgba(var(--neon-a1),.16),
                    inset 0 22px 36px -28px rgba(255,255,255,.18),
@@ -122,7 +117,7 @@
     --film:rgba(255,255,255,.09);
     --film-2:rgba(var(--neon-a1),.20);
 
-    /* 指针光感：颜色偏冷 + 强度整体压到 66%（白光照黑底会过曝） */
+
     --ga-k:.66;
   }
   [data-theme="dark"] .liquid{
@@ -140,7 +135,7 @@
     animation:neon-breathe 11s var(--ease) infinite;
   }
   @keyframes neon-breathe{0%,100%{opacity:.66}50%{opacity:1}}
-  /* 网格用极细渐变线拼：竖线紫、横线品红，再压一个透视 + 上下渐隐 */
+
   [data-theme="dark"] .bg .grid{
     position:absolute;left:-30%;right:-30%;bottom:-6vh;height:52vh;
     background-image:
@@ -162,8 +157,8 @@
     background:linear-gradient(90deg,transparent,var(--neon-2),var(--neon-1),transparent);
   }
 
-  /* 深色下逐条修掉写死颜色的地方（浅色配方不能直接复用） */
-  /* 顶部那束"街灯"：暗色下带一点紫，和霓虹同族 */
+
+
   [data-theme="dark"] .bg::before{
     background:radial-gradient(closest-side,rgba(190,170,255,.16),rgba(190,170,255,0) 74%);
   }
@@ -173,10 +168,8 @@
   [data-theme="dark"] .bg-rip{
     background:radial-gradient(closest-side,rgba(140,180,255,.40),rgba(120,170,255,.16) 50%,rgba(120,170,255,0) 76%);
   }
-  /* 背景色块在深底上要换成"更深的同色系"：浅色版那几块高明度色块
-     铺在黑底上只会浮出一层脏灰，得压深、提饱和，玻璃才有东西可折射 */
-  /* 背景色块＝霓虹灯池：压深、提饱和、加大模糊半径做泛光。
-     浅色那几块高明度色块铺黑底只会浮脏灰，这里换成真正的霓虹灯色。 */
+
+
   [data-theme="dark"] .orb{filter:blur(96px);opacity:.52}
   [data-theme="dark"] .orb.o1{background:#7b3cff;opacity:.56}
   [data-theme="dark"] .orb.o2{background:#ff3fd0;opacity:.42}
@@ -187,7 +180,7 @@
     background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
   }
   [data-theme="dark"] nav .progress{background:rgba(255,255,255,.10)}
-  /* 标题背后那团光 = 霓虹灯牌的泛光；标题本身再叠一层文字外发光（浅色下是蓝青） */
+
   [data-theme="dark"] .hero::before{
     background:radial-gradient(closest-side,rgba(var(--neon-a1),.34),rgba(var(--neon-a2),.16) 52%,rgba(var(--neon-a1),0) 78%);
   }
@@ -195,12 +188,12 @@
     color:#c8b8ff;
     text-shadow:0 0 26px rgba(var(--neon-a1),.50),0 0 64px rgba(var(--neon-a2),.28);
   }
-  /* 暗色主题的标题走"紫罗兰 → 品红"，和浅色那套蓝→青区分开（用户点名） */
+
   [data-theme="dark"] .hero h1 .mark{
     background:linear-gradient(120deg,#8574ff 0%,#a892ff 40%,#ff6bd6 100%);
     background-size:220% 100%;
   }
-  /* 主按钮在深底上反过来：亮底 + 深字，才是"最重"的那一颗；再补一圈霓虹外发光 */
+
   [data-theme="dark"] .btn.primary{
     background:#f2f0ff;color:#141024;
     box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 34px rgba(var(--neon-a1),.30);
@@ -216,7 +209,7 @@
   [data-theme="dark"] .bg-rip{
     background:radial-gradient(closest-side,rgba(var(--neon-a1),.42),rgba(var(--neon-a2),.18) 50%,rgba(var(--neon-a1),0) 76%);
   }
-  /* tooltip 在深色下是深玻璃胶囊 + 亮字（浅色下仍是浅底，见 .dock .tip） */
+
   [data-theme="dark"] .dock .tip{
     background:rgba(30,36,50,.94);color:var(--ink);
     box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
@@ -227,8 +220,7 @@
   [data-theme="dark"] footer .line{background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent)}
   [data-theme="dark"] footer a{border-color:rgba(255,255,255,.16)}
 
-  /* 投影：浅色那套用的是"蓝灰投影"（38,66,150），在深底上会糊成一片发灰的雾。
-     深色下一律换成更重的黑投影，光晕继续交给 var(--glass-glow)（它已按主题改过）。 */
+
   [data-theme="dark"] nav{box-shadow:0 12px 38px rgba(0,0,0,.42),var(--glass-glow),var(--glass-inner)}
   [data-theme="dark"] header.scrolled nav{box-shadow:0 18px 48px rgba(0,0,0,.50),var(--glass-glow),var(--glass-inner)}
   [data-theme="dark"] .dock{box-shadow:0 16px 46px rgba(0,0,0,.48),var(--glass-glow),var(--glass-inner)}
@@ -237,7 +229,7 @@
   [data-theme="dark"] .btn.ghost:hover{box-shadow:0 18px 42px rgba(0,0,0,.48),var(--glass-glow),var(--glass-inner)}
   [data-theme="dark"] .chip{box-shadow:0 2px 8px rgba(0,0,0,.32),inset 0 12px 18px -14px rgba(255,255,255,.14)}
   [data-theme="dark"] .chip:hover{box-shadow:0 10px 22px rgba(0,0,0,.42),0 0 26px rgba(var(--neon-a1),.34)}
-  /* 悬停＝灯亮起来：玻璃面板、项目卡、社交按钮一起泛霓虹 */
+
   [data-theme="dark"] .glass.tilt:hover{
     box-shadow:0 22px 56px rgba(0,0,0,.50),0 0 62px rgba(var(--neon-a1),.24),
                0 0 30px rgba(var(--neon-a2),.14),var(--glass-inner);
@@ -248,7 +240,7 @@
   [data-theme="dark"] .social:hover{
     box-shadow:0 18px 44px rgba(0,0,0,.50),0 0 62px rgba(var(--neon-a2),.28),var(--glass-inner);
   }
-  /* 主按钮在深色下是"亮底深字"，白色涟漪会看不见 → 换成深涟漪 */
+
   [data-theme="dark"] .btn.primary .ripple{background:radial-gradient(circle,rgba(21,24,31,.20),rgba(21,24,31,0) 70%)}
 
   *{box-sizing:border-box;margin:0;padding:0}
@@ -260,8 +252,7 @@
     line-height:1.75;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
-    /* 用 clip 而不是 hidden：hidden 会把 body 变成滚动容器，
-       导致 window.pageYOffset 恒为 0、position:sticky 失效 */
+
     overflow-x:clip;
   }
   a{color:inherit}
@@ -269,7 +260,7 @@
 
   /* ---------- 背景：顶部虚拟光源 + 缓慢漂移的色块 ---------- */
   .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:filter 1.4s var(--ease)}
-  /* 点击时从落点扩散的一圈背景光（不是拖尾，是一次性涟漪） */
+
   .bg-rip{
     position:absolute;width:760px;height:760px;margin:-380px 0 0 -380px;
     border-radius:50%;pointer-events:none;
@@ -277,7 +268,7 @@
     animation:bg-rip 1.1s var(--ease) forwards;
   }
   @keyframes bg-rip{from{opacity:.9;transform:scale(.1)}to{opacity:0;transform:scale(1)}}
-  /* 从上方打下来的一束光，玻璃的折射边才有依据（只覆盖顶部，别把中间洗白） */
+
   .bg::before{
     content:"";position:absolute;left:50%;top:-440px;
     width:1240px;height:900px;transform:translateX(-50%);
@@ -292,7 +283,7 @@
   .orb.o2{width:420px;height:420px;background:#a9ece0;top:40px;right:-120px;opacity:.66;animation:drift-b 30s var(--ease) infinite}
   .orb.o3{width:480px;height:480px;background:#ffc9de;bottom:-160px;left:8%;opacity:.56;animation:drift-c 27s var(--ease) infinite}
   .orb.o4{width:360px;height:360px;background:#cbc2ff;top:52%;right:6%;opacity:.55;animation:drift-b 34s var(--ease) infinite reverse}
-  /* 补中间这一块，否则视口正中是一片近白，透明玻璃会跟着"消失" */
+
   .orb.o5{width:600px;height:600px;background:#a6c4ff;top:26%;left:24%;opacity:.40;animation:drift-c 38s var(--ease) infinite reverse}
   @keyframes drift-a{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(50px,-36px,0) scale(1.09)}}
   @keyframes drift-b{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-44px,42px,0) scale(.94)}}
@@ -306,7 +297,7 @@
     backdrop-filter:var(--glass-blur);
     box-shadow:var(--glass-shadow);
   }
-  /* 折射边：用遮罩只保留 1px 的渐变环，方向性 + 色散，不是均匀白描边 */
+
   .glass::before,
   nav::before,
   .dock::before{
@@ -338,8 +329,7 @@
   .liquid:not(.dock){overflow:hidden}
   .liquid::after{
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
-    /* 多段单调衰减：0% 纯白光源 → 中段极淡暖白 → 100% 全透明。
-       中间不再压一个彩色高 alpha 的环，所以不会看到"一圈蓝的"。 */
+
     background:radial-gradient(var(--gr) circle at var(--mx,50%) var(--my,50%),
       rgba(var(--gc-core),calc(var(--ga) * var(--ga-k,1) * .95)) 0%,
       rgba(var(--gc-mid), calc(var(--ga) * var(--ga-k,1) * .60)) 16%,
@@ -348,8 +338,7 @@
       rgba(var(--gc-edge),0) 100%);
     opacity:0;transition:opacity .45s var(--ease);
   }
-  /* 非 Dock 元素：把渐变固定在尺寸 2*gr 的独立合成层上，用 translate3d 移动，
-     彻底消除指针移动时的 radial-gradient 重绘与 backdrop-filter 联动卡顿 */
+
   .liquid:not(.dock)::after{
     inset:auto;left:0;top:0;
     width:calc(var(--gr) * 2);height:calc(var(--gr) * 2);
@@ -365,7 +354,7 @@
   .liquid:not(.dock):hover::after{will-change:transform}
   .liquid:hover::after{opacity:1}
 
-  /* 3D 倾斜（指针驱动：悬停跟随用 120ms 轻量阻尼，离开回弹保持 550ms 弹簧） */
+
   .tilt{
     transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0);
     transition:transform .55s var(--spring),box-shadow .45s var(--ease),background .45s var(--ease);
@@ -383,7 +372,7 @@
      只保留 logo + 滚动进度条：四个栏目链接与悬浮 Dock 重复，已删。
      栏目切换/高亮/选框由 Dock 独自承担。 */
   header{position:sticky;top:0;z-index:60;padding:16px 0;pointer-events:none}
-  /* 导航栏下方的整片模糊：仅在页面滚动后启用，避免顶部静止时与 nav 叠加双层 backdrop-filter */
+
   header::before{
     content:"";position:absolute;left:0;right:0;top:0;height:150px;
     opacity:0;transition:opacity .3s var(--ease);
@@ -411,7 +400,7 @@
     background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.34) 55%,rgba(255,255,255,.52));
     box-shadow:0 18px 48px rgba(38,66,150,.16),var(--glass-glow),var(--glass-inner);
   }
-  /* 导航胶囊面积大，光斑放大、强度压低，否则会显脏 */
+
   nav.liquid{--gr:330px;--ga:.44}
 
   .logo{
@@ -426,7 +415,7 @@
   }
   .logo:hover i{transform:scale(1.3);box-shadow:0 0 0 6px rgba(47,107,255,.12)}
 
-  /* 滚动进度 */
+
   nav .progress{
     position:absolute;left:24px;right:24px;bottom:7px;height:2px;border-radius:2px;
     background:rgba(21,24,31,.07);overflow:hidden;
@@ -442,7 +431,7 @@
   .dock{
     position:fixed;right:26px;top:50%;z-index:70;
     display:flex;flex-direction:column;gap:6px;padding:10px;
-    /* 两端是完整的半圆（胶囊） */
+
     border-radius:999px;
     background:var(--glass-bg-strong);
     -webkit-backdrop-filter:var(--glass-blur);
@@ -453,9 +442,7 @@
     --gr:220px;--ga:.44;
   }
   @keyframes dock-in{from{opacity:0;transform:translate3d(16px,-50%,0) scale(.94)}to{opacity:1;transform:translate3d(0,-50%,0) scale(1)}}
-  /* 选框：不是实心色块，而是一枚完整的液态玻璃。
-     位移 + 移动时的速度形变（沿运动轴拉伸、垂直方向压扁）都由 JS 逐帧写进 transform，
-     所以这里不给 transform 加过渡 —— 否则每帧都会被 CSS 过渡拖住。 */
+
   .dock .blob{
     position:absolute;left:0;top:0;width:44px;height:44px;border-radius:999px;z-index:0;
     background:var(--glass-bg-strong);
@@ -486,22 +473,18 @@
     stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
     transition:transform .45s var(--spring);
   }
-  /* 第 23 轮：悬停不再变深黑 + 不再上跳 —— 图标透过清玻璃选框看，
-     var(--ink) 近黑，悬停时整个选框里一团黑还带位移（用户点名）。
-     统一改成主题蓝，和蓝色 tint 层一个语言；反馈交给缩放和 tooltip。 */
+
   .dock a:hover{color:var(--accent)}
   .dock a:hover svg{transform:scale(1.12)}
   .dock a.on{color:var(--accent)}
   .dock a.on:hover{transform:none}
 
-  /* 蓝色层：一扇跟着选框走的小窗。窗内是同一批图标的副本，所以"窗口扫过哪个图标，
-     哪个图标的那一段就变蓝" —— 而不是整个图标突然换色。 */
+
   .dock-tint{
     position:absolute;left:0;top:0;z-index:2;overflow:hidden;
     width:44px;height:44px;border-radius:999px;pointer-events:none;
     transform:translate3d(0,0,0);
-    /* transform 不给过渡：它和选框一样是 JS 逐帧写的（滚动连续滑动 + 点击时补间），
-       留过渡的话每一帧都会被重新计时，蓝色窗口会滞后于选框。 */
+
     transition:width .45s var(--spring),
                height .45s var(--spring),border-radius .45s var(--spring);
   }
@@ -509,7 +492,7 @@
     position:absolute;left:0;top:0;
     display:flex;flex-direction:column;gap:6px;padding:10px;
   }
-  /* 副本和真图标用同一套尺寸，位置才能对上 */
+
   .dock-tint-inner span{
     width:44px;height:44px;border-radius:999px;
     display:grid;place-items:center;
@@ -522,9 +505,7 @@
     position:absolute;right:calc(100% + 14px);top:50%;z-index:3;
     white-space:nowrap;font-size:12.5px;font-weight:540;letter-spacing:.2px;
     padding:6px 13px;border-radius:999px;
-    /* 第 23 轮：原来是近黑底 rgba(22,26,34,.92) —— 光标一放到选框上，
-       旁边就弹出一枚黑色胶囊，被看成"选框变黑了"（用户两次点名）。
-       改成浅色玻璃底，悬停路径上不再有任何深色。 */
+
     background:rgba(255,255,255,.92);color:var(--ink);
     box-shadow:0 10px 28px rgba(38,66,150,.18),inset 0 1px 0 #fff;
     opacity:0;pointer-events:none;
@@ -535,17 +516,15 @@
 
   /* ---------- Hero ---------- */
   .hero{position:relative;padding:84px 0 134px;text-align:center}
-  /* 姓名背后的一团虚拟光，把首屏的空旷填起来 */
+
   .hero::before{
     content:"";position:absolute;left:50%;top:50%;z-index:0;pointer-events:none;
     width:min(860px,94vw);height:520px;transform:translate(-50%,-50%);
     background:radial-gradient(closest-side,rgba(110,165,255,.26),rgba(0,184,169,.10) 55%,rgba(110,165,255,0) 78%);
   }
   .hero>*{position:relative;z-index:1}
-  /* （原来这里的 .hero .glass / .hero .btn.ghost 有一层"再透一点"的覆盖，
-        第 16 轮全局白底已经降到几乎全透，覆盖反而比全局更"实"，所以删掉。） */
-  /* （第 23 轮：「机械设计与自动化 · 2025 级」徽标整个删掉了，
-        .badge 的样式也一并清掉；标题上方的留白由 .hero 的 padding 负责。） */
+
+
   .hero h1{
     color:#3f6ae0;
     font-size:clamp(2.6rem,7.4vw,4.9rem);font-weight:700;line-height:1.14;
@@ -584,7 +563,7 @@
     padding:13px 26px;border-radius:999px;font-size:14.5px;font-weight:560;
     text-decoration:none;cursor:pointer;border:1px solid transparent;
     --gr:190px;--ga:.54;
-    /* 按钮不再跟着光标位移（磁吸已移除）——只保留光感 + 悬停反馈 */
+
     transition:box-shadow .35s var(--ease),background .35s var(--ease),scale .2s var(--ease);
   }
   .btn:active{scale:.965}
@@ -596,8 +575,7 @@
     color:var(--ink);
     -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
     box-shadow:0 12px 34px rgba(38,66,150,.13),var(--glass-glow),var(--glass-inner);
-    /* 第 23 轮：光感参数与玻璃面板对齐（原来 180/.50，和面板 280/.46 不一致，
-       用户要求"与其他液态玻璃效果相同"） */
+
     --gr:280px;--ga:.46;
   }
   .btn.ghost::before{
@@ -608,8 +586,7 @@
     mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     mask-composite:exclude;
   }
-  /* 悬停不再换成几乎不透明的白底（.68 的白会把折射整个盖掉，
-     用户指出按钮要和面板"要求相同"），只微微加一点白 + 上浮 */
+
   .btn.ghost:hover{background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.10) 55%,rgba(255,255,255,.18));box-shadow:0 18px 42px rgba(38,66,150,.17),var(--glass-glow),var(--glass-inner)}
   .btn .ink{position:relative;z-index:1}
   .ripple{
@@ -623,12 +600,10 @@
 
   /* ---------- Section ---------- */
   section{padding:76px 0}
-  /* 第 23 轮：所有内容区块都提到标题画布（fixed, z-index:0）之上 ——
-     汇聚成的 ABTO 是"背景水印"，不许盖住正文/面板（用户点名）。
-     它仍高于 .bg(-1) 的色块，且位于玻璃面板的 backdrop 里，会被折射。 */
+
   main>section{position:relative;z-index:1}
   .sec-head{margin-bottom:36px}
-  /* 小节序号：替代原先的全大写英文小标题 */
+
   .sec-num{
     display:inline-flex;align-items:center;gap:9px;
     font-size:12px;font-weight:600;letter-spacing:1px;
@@ -670,7 +645,7 @@
     background:linear-gradient(150deg,rgba(255,255,255,.52),rgba(255,255,255,.24));
     box-shadow:0 2px 8px rgba(38,66,150,.10),inset 0 12px 18px -14px rgba(255,255,255,.95);
     transition:transform .4s var(--spring),color .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
-    isolation:isolate;                 /* 让光斑被关在 chip 内部、压在文字下面 */
+    isolation:isolate;                 
     --gr:130px;--ga:.50;
   }
   .chip:hover{
@@ -701,7 +676,7 @@
   .project .link:hover{gap:10px}
   .project .link span{transition:transform .35s var(--spring)}
   .project .link:hover span{transform:translateX(3px)}
-  /* 「持续进行中」这类状态标记，替代还没有的链接 */
+
   .project .state{
     display:inline-flex;align-items:center;gap:8px;
     font-size:13px;font-weight:540;color:var(--ink-3);
@@ -735,7 +710,7 @@
   footer a:hover{color:var(--accent);border-color:var(--accent)}
 
   /* ---------- 入场 ---------- */
-  /* 隐藏态只在 JS 可用时生效：JS 被禁用/加载失败时内容依然可见 */
+
   .reveal{transition:opacity .85s var(--spring) var(--d,0s),transform .85s var(--spring) var(--d,0s)}
   .js .reveal{opacity:0;transform:translateY(22px)}
   .reveal.in{opacity:1;transform:none}
@@ -751,7 +726,7 @@
     @keyframes dock-in-m{from{opacity:0;transform:translate3d(-50%,22px,0) scale(.94)}to{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
     .dock .blob{border-radius:999px}
     .dock a{width:52px;height:44px;border-radius:999px}
-    /* 蓝色层的副本布局必须跟着一起横过来，位置才对得上 */
+
     .dock-tint-inner{flex-direction:row;padding:8px}
     .dock-tint-inner span{width:52px;height:44px}
     .dock .tip{display:none}
@@ -773,7 +748,7 @@
   /* ---------- 桌面端：把宽度真正用起来 ---------- */
   @media(min-width:900px){
     .about{grid-template-columns:1.45fr 1fr;gap:44px}
-    /* 技能面板改三栏，铺满整幅宽度 */
+
     .skills-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:40px 38px}
     .skill-row{display:block;padding:0}
     .skill-row + .skill-row{
@@ -782,7 +757,7 @@
     }
     .skill-row h4{margin-bottom:15px;font-size:15px}
     .reveal.in .chip{animation-delay:calc(var(--i,0)*38ms + 100ms)}
-    /* 项目两栏排布，四张卡片呈 2×2 对称网格 */
+
     .projects{grid-template-columns:repeat(2,1fr)}
   }
   @media(min-width:1000px){
@@ -805,7 +780,7 @@
 
   /* ---------- 第 33 轮新组件 ---------- */
 
-  /* 跳到主内容（键盘用户第一个 Tab 能拿到，平时藏在视口外） */
+
   .skip{
     position:fixed;left:50%;top:-64px;z-index:200;transform:translateX(-50%);
     padding:11px 20px;border-radius:0 0 14px 14px;text-decoration:none;
@@ -814,16 +789,16 @@
   }
   .skip:focus{top:0}
 
-  /* 焦点环：冷色，和玻璃边缘同一个语言。只在键盘操作时出现（:focus-visible） */
+
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  /* 顶部胶囊右侧的两枚工具按钮：命令面板 + 主题 */
+
   .nav-tools{display:flex;align-items:center;gap:6px;position:relative;z-index:1}
   .tool-btn{
     width:34px;height:34px;border-radius:999px;border:none;cursor:pointer;
     display:grid;place-items:center;background:transparent;color:var(--ink-2);
     transition:color .3s var(--ease),background .3s var(--ease),transform .45s var(--spring);
-    isolation:isolate;            /* 光斑关在按钮内部、压在图标下面 */
+    isolation:isolate;            
     --gr:90px;--ga:.42;
   }
   .tool-btn:hover{color:var(--accent);background:var(--film)}
@@ -832,12 +807,12 @@
     width:18px;height:18px;fill:none;stroke:currentColor;
     stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
   }
-  /* 主题按钮的图标 = "点了会变成什么"：浅色时显示月亮，深色时显示太阳 */
+
   .tool-btn .ico-sun{display:none}
   [data-theme="dark"] .tool-btn .ico-sun{display:block}
   [data-theme="dark"] .tool-btn .ico-moon{display:none}
 
-  /* 回到顶部：滚过一屏后从右下角浮出来 */
+
   .totop{
     position:fixed;right:26px;bottom:26px;z-index:65;cursor:pointer;border:none;
     width:46px;height:46px;border-radius:999px;
@@ -850,7 +825,7 @@
   .totop:hover{color:var(--accent)}
   .totop svg{width:19px;height:19px;fill:none;stroke:currentColor;
     stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  /* 窄屏时 Dock 在底部正中，按钮往上让一格 */
+
   @media(max-width:1365px){ .totop{right:16px;bottom:86px} }
 
   /* ---------- ⌘K 命令面板 ---------- */
@@ -906,7 +881,7 @@
   .cmdk-item.on .ck{opacity:.85}
   .cmdk-empty{padding:26px 16px;text-align:center;color:var(--ink-3);font-size:13.5px}
 
-  /* 复制邮箱之类的一次性提示 */
+
   .toast{
     position:fixed;left:50%;bottom:32px;z-index:150;
     transform:translate3d(-50%,14px,0);
@@ -1191,10 +1166,7 @@
     }
     function paint(t){
       apply(t);
-      /* 标题碎片的颜色按主题取（浅色蓝→青 / 深色紫罗兰→品红）。
-         第 38 轮起只换调色板、不重建几何 —— 重建要重采样 15000 个点，
-         既拖慢开场，又会在"微粒正散开时"把整团云弹回字形。
-         现在这一步是几十个颜色的纯算术，同步做完即可，颜色和背景同一帧切。 */
+
       if(typeof titleFx !== 'undefined' && titleFx) titleFx.retheme();
     }
     function toggle(x, y){
@@ -1277,30 +1249,26 @@
     var W = 0, H = 0, pal = [], hover = false;
     var pCount = 0;
     var pHx, pHy, pTx, pTy, pX, pY, pRx, pRy, pWx, pWy, pWd, pWd2, pFk, pRr, pPh, pPh2, pFr, pFr2, pPi;
-    var pmx = -1e4, pmy = -1e4, ptrActive = false;   /* 光标位置：给 ABTO 的触碰推离用 */
+    var pmx = -1e4, pmy = -1e4, ptrActive = false;   
     var titleRect = null, rectT = 0, heroTop = 0, heroH = 1;
     var titleOy = 0;
     var rafId = 0, t0 = 0, spread01 = 0, ready = false, rebuildTimer = 0;
     var settled = false, wasNearAbto = false;
     var abtoX0 = 0, abtoY0 = 0, abtoX1 = 0, abtoY1 = 0;
     var dirtyX0 = 0, dirtyY0 = 0, dirtyX1 = 0, dirtyY1 = 0, hasDirty = false;
-    /* 隔帧绘制用：上一帧的最大落后量 + 奇偶相位（第 38 轮，见 frame 里的说明）。
-       相位从 1 起步：第一帧 +1 后归 0，保证首帧一定真的画一次（否则画布会空一帧）。 */
+
     var lastFar = 0, drawPhase = 1;
-    /* 缓动系数与散开速率的"当前值"：它们不随 hover 瞬间切换，而是逐帧缓变过去，
-       否则切换那一帧微粒会猛地一窜，散开↔聚合的衔接就很生硬（第 17 轮反馈）。 */
+
     var curE = TITLE_FX.eDrift, curRate = TITLE_FX.eSpread;
 
-    /* 4096 点正弦查找表：每帧 30000 次 Math.sin 改为数组查表，视觉误差 <0.001px */
+
     var LUT_SIZE = 4096, LUT_MASK = 4095, LUT_SCALE = LUT_SIZE / (Math.PI * 2);
     var SIN_LUT = new Float32Array(LUT_SIZE);
     for(var li = 0; li < LUT_SIZE; li++) SIN_LUT[li] = Math.sin(li / LUT_SCALE);
 
     function now(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
-    /* --- 把离屏画布上"有墨"的像素采成点 ---
-       只取坐标，不再逐点拼颜色字符串：颜色改由"点在渐变上的位置"解析算出
-       （见 titlePalette），省掉上万个字符串拼接（第 38 轮）。 */
+
     function inkPoints(c){
       var g = c.getContext('2d'), w = c.width, h = c.height;
       var d = g.getImageData(0,0,w,h).data, out = [], i = 3;
@@ -1311,7 +1279,7 @@
       }
       return out;
     }
-    /* 让墨迹包围盒的中心落在原点，并回报 y 方向的范围（cx 留给梯度范围换算用） */
+
     function recenter(pts){
       var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,i,p;
       for(i=0;i<pts.length;i++){
@@ -1323,12 +1291,11 @@
       for(i=0;i<pts.length;i++){ pts[i].x-=cx; pts[i].y-=cy; }
       return {pts:pts, mnY:y0-cy, mxY:y1-cy, cx:cx, cy:cy};
     }
-    /* 采样成恰好 n 个点 */
+
     function resample(pts, n){
       var out = new Array(n), i, p, s;
       if(pts.length >= n){
-        /* 必须"随机抽"n 个墨点，不能等距抽样：墨点是按行存的，
-           等距抽会让相邻行之间产生固定相位差，字形上就浮出一层斜纹（摩尔纹）。 */
+
         var len = pts.length;
         var idx = new Int32Array(len);
         for(i=0;i<len;i++) idx[i] = i;
@@ -1338,7 +1305,7 @@
         }
         for(i=0;i<n;i++){
           s = pts[idx[i]];
-          /* 再抖半个碎片宽度，免得微粒正好落在像素格上 */
+
           out[i] = {x:s.x+(Math.random()-.5)*1.2, y:s.y+(Math.random()-.5)*1.2};
         }
       }else{
@@ -1349,8 +1316,7 @@
       }
       return out;
     }
-    /* 按绕自身中心的极角排序。源点和目标点都排一遍再按下标配对，
-       碎片的迁移路径才是连贯的，而不是各自乱飞。 */
+
     function byAngle(pts){
       var len = pts.length, cx=0, cy=0, i, p;
       for(i=0;i<len;i++){ cx+=pts[i].x; cy+=pts[i].y; }
@@ -1367,8 +1333,7 @@
       return out;
     }
 
-    /* --- 标题渐变的色标：采样画布与调色板共用这一份，两边永远不会走样 ---
-       浅色 = 蓝 → 青（不许动，第 35 轮定稿）；深色 = 紫罗兰 → 品红。 */
+
     function titleStops(dark){
       return dark
         ? [[0,'#8574ff'],[.34,'#a892ff'],[.58,'#9b7bff'],[.82,'#c58bf0'],[1,'#ff6bd6']]
@@ -1377,8 +1342,7 @@
     function hex2rgb(h){
       return [parseInt(h.substr(1,2),16), parseInt(h.substr(3,2),16), parseInt(h.substr(5,2),16)];
     }
-    /* 在色标上取 t∈[0,1] 处的颜色：分段线性。canvas 的线性渐变默认就在 sRGB 里
-       做分量线性插值，所以这里算出来的和画布渲染出来的**逐位一致**。 */
+
     function stopsAt(st, t){
       var i = 1;
       while(i < st.length - 1 && t > st[i][0]) i++;
@@ -1390,15 +1354,14 @@
                       Math.round(ca[1] + (cb[1]-ca[1]) * k) + ',' +
                       Math.round(ca[2] + (cb[2]-ca[2]) * k) + ')';
     }
-    /* 整套调色板 = 沿渐变均分 palN 段。纯算术，不碰画布 —— 换主题时用它
-       即时重取色，省掉"重采样 15000 个点"那一大笔（第 38 轮）。 */
+
     function titlePalette(dark){
       var st = titleStops(dark), N = TITLE_FX.palN, out = [];
       for(var k = 0; k < N; k++) out.push(stopsAt(st, (k + .5) / N));
       return out;
     }
 
-    /* --- 标题渲染成离屏画布：前段墨色 + 姓名渐变，再采样 --- */
+
     function sampleTitle(size, family){
       var pre = '', mark = '';
       Array.prototype.forEach.call(h1.childNodes, function(n){
@@ -1435,7 +1398,7 @@
       return rec;
     }
 
-    /* --- 采样目标字母 --- */
+
     function sampleWord(text, size, family){
       var font = '700 ' + size + 'px ' + family;
       var m = document.createElement('canvas').getContext('2d');
@@ -1451,7 +1414,7 @@
       return recenter(inkPoints(c)).pts;
     }
 
-    var s2raf = 0;   /* 第二段排上的帧 */
+    var s2raf = 0;   
 
     function build(){
       var cs = getComputedStyle(h1);
@@ -1497,14 +1460,14 @@
       return true;
     }
 
-    /* build 的第二段：用 TypedArray 构建粒子 + 按颜色排序 + 上线 */
+
     function finish(N, ts, A, B, ox, oy, ax, ay){
       pal = titlePalette(document.documentElement.getAttribute('data-theme') === 'dark');
       var palN = TITLE_FX.palN;
       var gSpan = Math.max(1e-6, ts.gx1 - ts.gx0);
       var ySpan = Math.max(1, ts.mxY - ts.mnY);
 
-      /* 先按调色板下标分桶排序（O(N) 计数排序），再连续写入 TypedArray */
+
       var pidxs = new Uint8Array(N);
       var counts = new Int32Array(palN);
       var i;
@@ -1570,14 +1533,14 @@
       loop();
     }
 
-    /* 命中判定用的标题矩形：120ms 内复用，避免每次指针移动都触发重排 */
+
     function liveRect(){
       var t = now();
       if(!titleRect || t - rectT > 120){ titleRect = h1.getBoundingClientRect(); rectT = t; }
       return titleRect;
     }
 
-    /* --- 每帧 --- */
+
     function frame(ts){
       rafId = 0;
       settled = false;
@@ -1676,8 +1639,7 @@
         hasDirty = true;
       }
       lastFar = far;
-      /* 已经完全汇成 ABTO、而且不再动 —— 停帧省电。
-         滚一下或把光标移近 ABTO / 标题时，再通过 loop() 重新唤起。 */
+
       if(p > .995 && spread01 > .995 && far < .8){
         settled = true;
         wasNearAbto = ptrActive && pmx >= abtoX0 && pmx <= abtoX1 && pmy >= abtoY0 && pmy <= abtoY1;
@@ -1689,7 +1651,7 @@
       if(!rafId && ready && !document.hidden) rafId = requestAnimationFrame(frame);
     }
 
-    /* --- 输入：光标是否落在标题原来的位置上 --- */
+
     function setHover(x, y){
       var r = liveRect();
       hover = !!r && x > r.left-24 && x < r.right+24 && y > r.top-24 && y < r.bottom+24;
@@ -1771,11 +1733,7 @@
 
     var cache = {}, n = 0;
 
-    /* --- 圆角矩形透镜的位移图：R = x 偏移，G = y 偏移，128 = 不动 ---
-       衰减曲线 fall = e^(k(t-1)) 只跟 t 有关，所以先把曲线打成一张 1024 段的表，
-       循环里查表代替 Math.exp —— 逐像素调 Math.exp 是这张图最贵的一步。
-       查表再在两段之间做一次线性插值，误差降到 O(Δt²) ≈ 2e-6，
-       量化到 Uint8 之后和原来的 Math.exp 结果**完全一致**（有逐像素比对兜底）。 */
+
     var FALL_N = 1024, FALL = new Float32Array(FALL_N + 1);
     for(var fi = 0; fi <= FALL_N; fi++){
       FALL[fi] = Math.exp(GLASS_FX.k * (fi / FALL_N - 1));
@@ -1786,8 +1744,7 @@
       var mh = Math.max(8, Math.round(h * k));
       var rr = Math.min(r, Math.min(w, h) / 2) * k;
       var band = Math.min(40, Math.max(10, Math.min(w, h) * GLASS_FX.band)) * k;
-      /* 小元素把位移略压低；第 22 轮从 /90 放宽到 /55 —— 导航胶囊(约56px高)
-         之前只吃到七成强度，被用户看出"导航栏没有一样的效果" */
+
       var push = GLASS_FX.push * Math.min(1, Math.min(w, h) / 55);
       var cv = document.createElement('canvas');
       cv.width = mw; cv.height = mh;
@@ -1802,12 +1759,11 @@
         for(var x = 0; x < mw; x++){
           var px = x + .5 - mx, apx = Math.abs(px), qx = apx - bx;
           var ox = qx > 0 ? qx : 0, oy = qy > 0 ? qy : 0;
-          /* 圆角矩形的带符号距离：负 = 在内部，绝对值 = 到边缘的距离。
-             min(max(qx,qy),0) 手工展开成"取大者再夹到 ≤0"，省掉每像素两次函数调用 */
+
           var sd = (qx > qy ? qx : qy);
           if(sd > 0) sd = 0;
           sd += Math.sqrt(ox * ox + oy * oy) - rr;
-          /* 外法线：角区沿对角，直边区沿轴，中心为 0 */
+
           var nx = 0, ny = 0;
           if(qx > 0 && qy > 0){
             var l = Math.sqrt(qx * qx + qy * qy);
@@ -1815,7 +1771,7 @@
             ny = qy / l * (py < 0 ? -1 : 1);
           }else if(qx > 0){ nx = px < 0 ? -1 : 1; }
           else if(qy > 0){ ny = py < 0 ? -1 : 1; }
-          /* t = 1 - depth/band，depth = -sd；查表 + 插值得到衰减 */
+
           var t = 1 + sd * invBand;
           if(t < 0) t = 0; else if(t > 1) t = 1;
           var ft = t * FALL_N, gi = ft | 0;
@@ -1833,7 +1789,7 @@
       return { url: cv.toDataURL(), push: push };
     }
 
-    /* --- 折射滤镜：单通道位移 + 饱和度补偿（3 个原语替代原本 10 个原语，GPU 开销降 70%） --- */
+
     function filterXml(push){
       var sG = (push * 2).toFixed(2);
       return '<feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>' +
@@ -1841,7 +1797,7 @@
         '<feColorMatrix in="dG" type="saturate" values="' + GLASS_FX.sat + '"/>';
     }
 
-    /* 同样几何尺寸只建一次滤镜（面板数远多于尺寸数） */
+
     function ensureFilter(w, h, r){
       var key = Math.round(w / 4) + '_' + Math.round(h / 4) + '_' + Math.round(r);
       if(cache[key]) return cache[key];
@@ -1864,18 +1820,13 @@
       if(w < 10 || h < 10) return;
       var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
       var ref = ensureFilter(w, h, r);
-      el.style.webkitBackdropFilter = ref;
-      el.style.backdropFilter = ref;
+      if(el.style.backdropFilter !== ref){
+        el.style.webkitBackdropFilter = ref;
+        el.style.backdropFilter = ref;
+      }
     }
 
-    /* 第 27 轮：建图分片排队，避免 11 张位移图 + PNG 编码一次性挤在主线程。
-       第 30 轮改成**时间预算分片**（每帧最多干 8ms，干完让位渲染，rAF 排下一帧）：
-       旧的"每 40ms 才处理一块"让全部面板就位要半秒多，用户看到的就是
-       "折射卡一下才出来"；预算制把每帧的空闲时间全部喂给建图，
-       全部面板 2~3 帧内就位，折射看起来就像一开始就有。
-       第 38 轮：预算收到 GLASS_FX.budget（6ms），同时把单张图做便宜（mapMax 300→176、
-       查表代替 Math.exp）—— 原来一张大图就要 20~30ms，预算是在元素之间检查的，
-       拦不住单张图内部的超支，加载时照样一顿一顿。 */
+
     var queue = [], qRaf = 0;
     function pump(){
       qRaf = 0;
@@ -1895,7 +1846,7 @@
       enqueue([].slice.call(document.querySelectorAll(GLASS_FX.sel)));
     }
 
-    /* 窗口变了尺寸/圆角全变，滤镜要重配（按尺寸缓存，旧的自然不再被引用） */
+
     var rsTimer = 0;
     window.addEventListener('resize', function(){
       clearTimeout(rsTimer);
@@ -1946,7 +1897,7 @@
       if(s > .0008 || cur > .0008){
         raf = requestAnimationFrame(tick);
       }else{
-        /* 完全静止后清掉内联 scale，把属性还给样式表 */
+
         cur = 0; v = 0;
         for(var j = 0; j < els.length; j++) els[j].style.scale = '';
       }
@@ -1978,7 +1929,7 @@
       for(var i = 0; i < list.length; i++){
         var st = list[i], r = rects[i];
         st.queued = false;
-        if(!r.width || !r.height) continue;
+        if(st.left || !r.width || !r.height) continue;
         var el = st.el, cx = st.cx, cy = st.cy;
         if(st.isLiq){
           if(st.isDock){
@@ -2005,9 +1956,10 @@
         el: el, isLiq: isLiq, isTilt: isTilt,
         isDock: el.classList.contains('dock'),
         max: parseFloat(el.dataset.tilt || '6'),
-        cx: 0, cy: 0, queued: false
+        cx: 0, cy: 0, queued: false, left: false
       };
       el.addEventListener('pointermove', function(e){
+        st.left = false;
         st.cx = e.clientX; st.cy = e.clientY;
         if(!st.queued){
           st.queued = true;
@@ -2017,6 +1969,7 @@
       }, {passive:true});
       if(isTilt){
         el.addEventListener('pointerleave', function(){
+          st.left = true;
           el.style.setProperty('--rx','0deg');
           el.style.setProperty('--ry','0deg');
         });
@@ -2117,8 +2070,7 @@
   var tintInner = document.getElementById('dockTintInner');
   var dockLinks = Array.prototype.slice.call(dock.querySelectorAll('a'));
 
-  /* 蓝色层里放的是真图标的副本（自动复制，改图标不用管这里）。
-     副本和真图标同尺寸同位置，窗内那一段就变成蓝色。 */
+
   if(tintInner){
     dockLinks.forEach(function(a){
       var src = a.querySelector('svg');
@@ -2137,8 +2089,7 @@
   });
 
   var active = '';
-  /* 选框 + 蓝色层一起走：蓝色层的内层反向位移，图标副本才留在原位，
-     于是"窗口扫到哪儿，哪儿的图标就变蓝"。 */
+
   var bumpCur = 1, bumpTgt = 1;            // 只要在动就整体轻微放大（同样缓动过去）
   var bumpTimer = 0;
   var lastBX = null, lastBY = null;
@@ -2148,13 +2099,12 @@
   var defCur = {x:1, y:1}, defTgt = {x:1, y:1};   // 速度形变：沿运动轴拉伸
   var defRaf = 0, defTimer = 0;
 
-  /* 位移和形变合成一条 transform 写进 style：
-     内联样式优先级高于样式表，所以缩放必须写在这里，不能指望 CSS 里的 var。 */
+
   function applyBlobTransform(){
     blob.style.transform = 'translate3d(' + blobX + 'px,' + blobY + 'px,0) scale(' +
       (defCur.x * bumpCur).toFixed(4) + ',' + (defCur.y * bumpCur).toFixed(4) + ')';
   }
-  /* 形变和放大共用一个小的缓动循环，免得选框"抖"或者收回时是硬切 */
+
   function defTick(){
     defRaf = 0;
     defCur.x += (defTgt.x - defCur.x) * .2;
@@ -2168,7 +2118,7 @@
   }
   function kickDef(){ if(!defRaf) defRaf = requestAnimationFrame(defTick); }
 
-  /* 停下 360ms 后收回放大；移动中每帧都会被重新点一次，所以一直维持着 */
+
   function bumpBlob(on){
     bumpTgt = on ? 1.06 : 1;
     kickDef();
@@ -2193,12 +2143,7 @@
       tintInner.style.transform = 'translate3d(' + (-x) + 'px,' + (-y) + 'px,0)';
     }
 
-    /* 速度形变：沿运动方向拉伸、垂直方向压扁，越快越明显（上限约 15%）。
-       第 23 轮二次修复"抖动"（上轮改得不彻底，用户指出"明明之前不抖的"）：
-       形变目标必须**无条件**由平滑速度连续决定 —— 任何阈值（上轮的 s>.004、
-       更早的 d>.5）都会在阈值边缘一帧过、一帧不过，把目标来回扳动。
-       现在目标归零只有一条路：placeBlob 停止被调用 120ms 后的定时器。
-       移动中目标永远是一条连续曲线；放大门槛同样改用平滑速度。 */
+
     if(d > .01){
       velX += (dx - velX) * .35;
       velY += (dy - velY) * .35;
@@ -2229,10 +2174,7 @@
     else        placeBlob(x, y, w, h, r);
   }
 
-  /* 点导航切栏目时，选框要"滑"过去而不是瞬移。
-     自己写补间（不用 CSS transition）—— 因为 transform 是逐帧写的，
-     CSS 过渡会被每一帧的新值不断重置，等于没有动画。
-     补间途中 placeBlob 每帧都被调用，所以速度形变会自然发生：滑得越快拉得越长。 */
+
   var animRaf = 0;
   function nowMs(){
     return (window.performance && performance.now) ? performance.now() : Date.now();
@@ -2249,13 +2191,9 @@
     })();
   }
 
-  /* 选框跟着页面下滑"连续"滑动，而不是到了栏目阈值才跳一格。
-     做法：给每个图标算一个滚动锚点（该栏目顶部对上探测线时的 scrollY），
-     在相邻两个锚点之间线性插值 —— 于是一条从第一个图标滑到最后一个图标的连续轨迹。
-     最后一个锚点钉在"滚到底"，所以滚到页尾时选框正好停在最后一个图标上。 */
+
   var dockAnchors = [];
-  /* 点过某个模块之后，选框先"钉"在那个图标上（回到以前那种框定某一格的手感）；
-     你自己一滚动就松开，改回跟着页面连续滑。 */
+
   var pinnedSec = null;
   function findDock(sec){
     for(var i=0;i<dockLinks.length;i++){ if(dockLinks[i].dataset.sec === sec) return dockLinks[i]; }
@@ -2282,8 +2220,7 @@
   function slideBlob(){
     var n = dockLinks.length;
     if(n < 2) return;
-    /* 钉住期间不跟着滚动走 —— 选框就停在点击的那个模块上。
-       补间动画进行中不要插一脚，否则每帧都被拉回终点、动画就没了。 */
+
     if(pinnedSec){
       var pinLink = findDock(pinnedSec);
       if(pinLink){
@@ -2317,7 +2254,7 @@
     dockLinks.forEach(function(a){
       var on = a.dataset.sec === sec;
       a.classList.toggle('on', on);
-      /* 钉住（点过导航）时选框留在被点的那一格，别被"当前栏目"拽走 */
+
       if(on && !pinnedSec) moveBlob(a);
     });
     if(bgEl && !reduced){
@@ -2328,7 +2265,7 @@
 
   var ticking = false;
   function onScroll(){
-    /* 先完成所有布局读取，再统一写入，避免读写交替触发同步重排 */
+
     var y = window.pageYOffset || document.documentElement.scrollTop;
     var vh = window.innerHeight;
     var sh = document.documentElement.scrollHeight;
@@ -2378,8 +2315,7 @@
       var href = a.getAttribute('href');
       if(!href || href.charAt(0) !== '#') return;
       e.preventDefault();
-      /* 点哪个模块，先把选框"滑"过去钉到那个图标上（框住它），
-         之后你自己滚一下就会松开、重新跟着页面滑 */
+
       var sec = a.dataset.sec;
       if(sec){
         pinnedSec = sec;
@@ -2396,8 +2332,7 @@
     });
   });
 
-  /* 判断"是不是用户自己在滚"：滚轮 / 触摸 / 翻页键 / 拖滚动条。
-     点击带来的平滑滚动不会产生这些事件，所以钉子只在你亲手滚的时候松开。 */
+
   window.addEventListener('wheel', releasePin, {passive:true});
   window.addEventListener('touchstart', releasePin, {passive:true});
   window.addEventListener('touchmove', releasePin, {passive:true});
@@ -2450,10 +2385,10 @@
       if(!q) return 1;
       var title = norm(it.t), hay = norm(it.t + it.d + it.k);
       var i = title.indexOf(q);
-      if(i === 0) return 100;                    /* 标题开头命中，最优先 */
+      if(i === 0) return 100;                    
       if(i > 0)  return 70 - Math.min(i, 20);
-      if(hay.indexOf(q) >= 0) return 50;         /* 标题外的字段命中 */
-      var p = 0;                                 /* 顺序字母兜底 */
+      if(hay.indexOf(q) >= 0) return 50;         
+      var p = 0;                                 
       for(var j = 0; j < q.length; j++){
         p = hay.indexOf(q.charAt(j), p);
         if(p === -1) return -1;
@@ -2551,7 +2486,7 @@
       box.hidden = false;
       input.value = '';
       render('');
-      if(glassFx) glassFx.run();     /* 面板是第一次显形，现在才量得到尺寸 —— 补一次折射 */
+      if(glassFx) glassFx.run();     
       setTimeout(function(){ try{ input.focus(); }catch(e){} }, 30);
     }
     function close(){
@@ -2569,7 +2504,7 @@
       else if(k === 'ArrowUp'){ e.preventDefault(); highlight(sel - 1, true); }
       else if(k === 'Enter'){ e.preventDefault(); exec(sel); }
       else if(k === 'Escape'){ e.preventDefault(); close(); }
-      else if(k === 'Tab'){ e.preventDefault(); }        /* 焦点留在输入框，⇅ 才一直有效 */
+      else if(k === 'Tab'){ e.preventDefault(); }        
     });
     listEl.addEventListener('mousemove', function(e){
       var it = e.target && e.target.closest ? e.target.closest('.cmdk-item') : null;
@@ -2610,9 +2545,7 @@
       THEME.toggle(r.left + r.width/2, r.top + r.height/2);
     });
   }
-  /* 说明：这里**不**跟随系统偏好自动切换 —— 默认就是浅色（站点的原版观感），
-     用户点过一次按钮之后以他的选择为准（存在 localStorage）。
-     跟随系统容易出现"我明明看着浅色，朋友打开是深色"的困惑。 */
+
 
   /* ---------- 初始化 ---------- */
   if(fine){ bindPointerFx(); bindButtons(); }
@@ -2621,20 +2554,17 @@
   buildDockAnchors();
   requestAnimationFrame(onScroll);
   if(glassFx){
-    /* 第 30 轮：折射别等 load+空闲才进场——那会被看成"卡一下才出效果"。
-       首帧画完（双重 rAF）就立刻开建，预算分片几帧内全部就位；
-       字体把尺寸撑变了的由 load / fonts.ready 两处重跑兜底
-       （按尺寸缓存，没变的直接命中，等于白跑不花钱）。 */
+
     requestAnimationFrame(function(){ requestAnimationFrame(glassFx.run); });
   }
   window.addEventListener('load', function(){
     measureOrbs();
     buildDockAnchors();
     if(titleFx) titleFx.build();
-    if(glassFx) glassFx.run();   /* 兜底补漏：早跑时还量不出尺寸的面板在这里补上 */
+    if(glassFx) glassFx.run();   
     onScroll();
   });
-  /* 字体加载完尺寸还会变一次，缓存没命中的尺寸会重建（同样分片） */
+
   if(document.fonts && document.fonts.ready && glassFx){
     document.fonts.ready.then(function(){ glassFx.run(); });
   }
