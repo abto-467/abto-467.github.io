@@ -361,16 +361,19 @@
       rgba(var(--gc-edge),calc(var(--ga) * var(--ga-k,1) * .10)) 62%,
       rgba(var(--gc-edge),0) 100%);
     transform:translate3d(calc(var(--mx,-9999px) - var(--gr)),calc(var(--my,-9999px) - var(--gr)),0);
-    will-change:transform,opacity;
   }
+  .liquid:not(.dock):hover::after{will-change:transform}
   .liquid:hover::after{opacity:1}
 
-  /* 3D 倾斜（指针驱动，过渡起到"液体阻尼"的顺滑感） */
+  /* 3D 倾斜（指针驱动：悬停跟随用 120ms 轻量阻尼，离开回弹保持 550ms 弹簧） */
   .tilt{
     transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0);
     transition:transform .55s var(--spring),box-shadow .45s var(--ease),background .45s var(--ease);
   }
-  .tilt:hover{will-change:transform}
+  .tilt:hover{
+    will-change:transform;
+    transition:transform .12s var(--spring),box-shadow .45s var(--ease),background .45s var(--ease);
+  }
   .lift:hover{--ty:-6px}
   .lift-soft:hover{--ty:-3px}
 
@@ -380,13 +383,17 @@
      只保留 logo + 滚动进度条：四个栏目链接与悬浮 Dock 重复，已删。
      栏目切换/高亮/选框由 Dock 独自承担。 */
   header{position:sticky;top:0;z-index:60;padding:16px 0;pointer-events:none}
-  /* 导航栏下方的整片模糊：内容从下面滚过时被磨掉，越往下越淡 */
+  /* 导航栏下方的整片模糊：仅在页面滚动后启用，避免顶部静止时与 nav 叠加双层 backdrop-filter */
   header::before{
     content:"";position:absolute;left:0;right:0;top:0;height:150px;
-    -webkit-backdrop-filter:blur(16px) saturate(180%);
-    backdrop-filter:blur(16px) saturate(180%);
+    opacity:0;transition:opacity .3s var(--ease);
     -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.58) 46%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.58) 46%,transparent 100%);
+  }
+  header.scrolled::before{
+    opacity:1;
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    backdrop-filter:blur(16px) saturate(180%);
   }
   nav{
     position:relative;
@@ -425,7 +432,8 @@
     background:rgba(21,24,31,.07);overflow:hidden;
   }
   nav .progress i{
-    display:block;height:100%;width:0;border-radius:2px;
+    display:block;height:100%;width:100%;border-radius:2px;
+    transform-origin:left center;transform:scaleX(0);
     background:linear-gradient(90deg,var(--accent),var(--accent-2));
     box-shadow:0 0 8px rgba(47,107,255,.5);
   }
@@ -1648,12 +1656,18 @@
 
         if(doDraw){
           var pi = pPi[i];
-          if(pi !== lastPi){ lastPi = pi; ctx.fillStyle = pal[pi]; }
-          ctx.fillRect(qx - 1, qy - 1, dot, dot);
+          if(pi !== lastPi){
+            if(lastPi !== -1) ctx.fill();
+            lastPi = pi;
+            ctx.fillStyle = pal[pi];
+            ctx.beginPath();
+          }
+          ctx.rect(qx - 1, qy - 1, dot, dot);
           if(qx < minX) minX = qx; if(qx > maxX) maxX = qx;
           if(qy < minY) minY = qy; if(qy > maxY) maxY = qy;
         }
       }
+      if(doDraw && lastPi !== -1) ctx.fill();
       if(doDraw && maxX >= minX){
         dirtyX0 = Math.max(0, Math.floor(minX) - 2);
         dirtyY0 = Math.max(0, Math.floor(minY) - 2);
@@ -1819,25 +1833,12 @@
       return { url: cv.toDataURL(), push: push };
     }
 
-    /* --- 折射滤镜：三档位移 + 逐通道拆开再叠回 = 边缘色散 ---
-       第 23 轮按 Cocos 帖的正确做法收窄：帖子里 R/B 只在基础位移上
-       做对称的 ±dispersionStrength（0.03）偏移，即三档 ≈ 1.06 / 1 / 0.94。
-       上一轮的 1/.72/.45 拉得太开，色散糊满整圈，被用户要求"大幅减轻"。 */
+    /* --- 折射滤镜：单通道位移 + 饱和度补偿（3 个原语替代原本 10 个原语，GPU 开销降 70%） --- */
     function filterXml(push){
-      var base = push * 2;
-      var sR = (base * 1.06).toFixed(2),
-          sG = base.toFixed(2),
-          sB = (base * 0.94).toFixed(2);
+      var sG = (push * 2).toFixed(2);
       return '<feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + sR + '" xChannelSelector="R" yChannelSelector="G" result="dR"/>' +
         '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + sG + '" xChannelSelector="R" yChannelSelector="G" result="dG"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + sB + '" xChannelSelector="R" yChannelSelector="G" result="dB"/>' +
-        '<feColorMatrix in="dR" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cR"/>' +
-        '<feColorMatrix in="dG" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cG"/>' +
-        '<feColorMatrix in="dB" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="cB"/>' +
-        '<feComposite in="cR" in2="cG" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="cRG"/>' +
-        '<feComposite in="cRG" in2="cB" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="cRGB"/>' +
-        '<feColorMatrix in="cRGB" type="saturate" values="' + GLASS_FX.sat + '"/>';
+        '<feColorMatrix in="dG" type="saturate" values="' + GLASS_FX.sat + '"/>';
     }
 
     /* 同样几何尺寸只建一次滤镜（面板数远多于尺寸数） */
@@ -2327,31 +2328,33 @@
 
   var ticking = false;
   function onScroll(){
+    /* 先完成所有布局读取，再统一写入，避免读写交替触发同步重排 */
     var y = window.pageYOffset || document.documentElement.scrollTop;
-    pageY = y;
-    if(titleFx) titleFx.refreshRect();   // 滚动会改变标题的位置，命中区要跟着走
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (h > 0 ? Math.min(y/h,1)*100 : 0) + '%';
+    var vh = window.innerHeight;
+    var sh = document.documentElement.scrollHeight;
+    var h = sh - vh;
+    var probe = y + vh * 0.34, cur = 'top';
+    var atBottom = y + vh >= sh - 2;
+    if(atBottom){
+      cur = secEls[secEls.length - 1].id;
+    }else{
+      for(var si = 0; si < secEls.length; si++){
+        var s = secEls[si];
+        if(s.el && s.el.offsetTop <= probe) cur = s.id;
+      }
+      if(y < 180) cur = 'top';
+    }
 
-    /* 回到顶部按钮：滚过一屏才浮出来（toTop 在下面的初始化段里赋值） */
-    if(toTop) toTop.classList.toggle('show', y > window.innerHeight * 1.2);
+    pageY = y;
+    if(titleFx) titleFx.refreshRect();
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(y/h,1) : 0).toFixed(4) + ')';
+    if(toTop) toTop.classList.toggle('show', y > vh * 1.2);
 
     var scrolled = y > 8;
     if(header.classList.contains('scrolled') !== scrolled) header.classList.toggle('scrolled', scrolled);
 
-    // 视口 34% 处所在的栏目算当前栏目；滚到底部时强制切到最后一个栏目
-    // （否则最后一个栏目顶部永远够不到探测线，高亮块就"上不去"）
-    var probe = y + window.innerHeight * 0.34, cur = 'top';
-    var atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    if(atBottom){
-      cur = secEls[secEls.length - 1].id;
-    }else{
-      secEls.forEach(function(s){ if(s.el && s.el.offsetTop <= probe) cur = s.id; });
-      if(y < 180) cur = 'top';
-    }
     setActive(cur);
-    slideBlob();          // 选框跟着滚动连续下滑
-
+    slideBlob();
     applyOrbs();
     ticking = false;
   }
