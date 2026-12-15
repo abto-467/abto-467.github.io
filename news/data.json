@@ -1,5 +1,608 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-15T13:08:14.453Z",
   "source": "abto-467/horizon",
-  "digests": []
+  "digests": [
+    {
+      "date": "2026-12-15",
+      "title": "Horizon 每日速递",
+      "overview": "从 302 条内容中筛选出 15 条重要资讯。",
+      "empty": false,
+      "emptyMessage": "",
+      "groups": [
+        {
+          "id": "tech-news",
+          "name": "科技新闻",
+          "items": [
+            {
+              "id": "item-tech-news-1",
+              "title": "Oxide 技术评审 RFD 批评 LLM 生成代码注释",
+              "url": "https://rfd.shared.oxide.computer/rfd/0801",
+              "score": 8,
+              "content": "Oxide 的 RFD 0801 讨论内部技术评审实践，其中第 4.2 节批评让 LLM 代写代码注释：撰写注释本可迫使作者检验思路、完成第一层自我评审，交给模型会削弱这一环节，而模型文风中明显的“机器痕迹”也会增加他人评审负担。该文在 Hacker News 上引发了关于 AI 辅助代码评审和工程文化的讨论。由于未随附 RFD 全文，其具体流程改动和适用范围在现有材料中仍不完整。",
+              "source": "hackernews · steveklabnik · 12月14日 19:25 · 社区讨论",
+              "discussion": {
+                "label": "社区讨论",
+                "url": "https://news.ycombinator.com/item?id=50895419"
+              },
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "Oxide 以编号 RFD 文档记录工程实践与决策，RFD 801 专门讨论其技术评审流程，并由公司内部关于评审责任的分歧促成。文档批评 LLM 代写代码注释，核心论点是撰写注释本身就是写作者检验思路的第一道自审，把这一步交给模型会削弱这一过程。"
+                },
+                {
+                  "title": "影响",
+                  "content": "对于考虑用自动化 AI 评审替代部分人工评审的组织，评论中两位从业者的做法显示，这类流程仍依赖例外规则：一位用 Greptile 的 5/5 评分决定是否免除人工评审，但对关键模块的 code owners 豁免；另一位用 Claude 为每个 PR 评估风险等级，开发环境可免除额外人工评审，生产环境则视评级而定。对个人作者而言，Oxide 的 RFD 指出由 LLM 代写代码注释会跳过“写作即自我审查”这一环节，因此作者应自行撰写注释与叙述。"
+                },
+                {
+                  "title": "社区讨论",
+                  "content": "评论者报告了不同组织的做法：有公司用 Greptile 为 PR 评分，5/5 时可免去人工评审，但关键模块仍由 code owner 强制人工评审；也有公司让 Claude 评估 PR 风险，再决定是否追加人工评审。有人据此认为人工评审正被推向更高抽象层；Oxide 的 bcantrill 则补充说，这份 RFD 源于公司内部存在的分歧，也与网上“从没见过代码”的工程讨论有关。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "RFD 801 Technical Review at Oxide | Oxide",
+                  "url": null
+                },
+                {
+                  "title": "Technical Review at Oxide | Hacker News",
+                  "url": null
+                },
+                {
+                  "title": "AI Code Review | Greptile | Catch More Bugs",
+                  "url": null
+                }
+              ],
+              "tags": [
+                "code-review",
+                "software-engineering",
+                "LLM-generated-code",
+                "engineering-culture",
+                "AI-assisted-development"
+              ]
+            },
+            {
+              "id": "item-tech-news-2",
+              "title": "作者报告将 GTA Online 加载时间缩短 70%",
+              "url": "https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/",
+              "score": 8,
+              "content": "一篇原发布于 2021 年的技术文章近日在 Hacker News 上重新出现，作者称通过性能剖析把 GTA Online 的加载时间缩短了 70%。文章将瓶颈指向启动过程中的浪费性字符串解析和低效模式，这是对既有排查过程的复述，并非厂商发布的新补丁或新版本。对关注启动性能的玩家和开发者而言，它的价值在于展示了如何从端到端剖析定位到具体解析热点。",
+              "source": "hackernews · ohy · 12月14日 18:00 · 社区讨论",
+              "discussion": {
+                "label": "社区讨论",
+                "url": "https://news.ycombinator.com/item?id=50893962"
+              },
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "客户端启动性能剖析通常从进程启动到进入可操作界面的整段耗时入手，再将时间归因到初始化、网络连接、数据解析等具体路径；某个环节若被重复执行或处理方式低效，开销就会叠加到玩家等待时间中。该文展示的是先测总时长、再沿热点定位到字符串解析等具体操作的排查思路，而不是直接猜测硬件瓶颈。"
+                },
+                {
+                  "title": "社区讨论",
+                  "content": "有评论者将 GTA Online 的情况与《Guilty Gear Strive》相比，称后者启动时约 127 个串行 HTTP 请求曾造成约 3 分钟等待，并有人用“青蛙被慢慢煮熟”形容逐步累积、无人察觉的性能退化。另有评论者质疑，大预算团队为何无人追问加载为何慢，认为开发者使用高配硬件可能掩盖了普通用户遭遇的开销。"
+                }
+              ],
+              "references": [],
+              "tags": [
+                "performance",
+                "debugging",
+                "profiling",
+                "game-development",
+                "systems"
+              ]
+            },
+            {
+              "id": "item-tech-news-3",
+              "title": "Windows IIS 9.8 级漏洞 NemesIIS 补丁发布后即遭大规模利用",
+              "url": "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/",
+              "score": 8,
+              "content": "微软本月补丁日修复的 Windows IIS 远程代码执行漏洞 NemesIIS（CVE-2026-142748，CVSS 9.8）在补丁发布数小时内即遭到大规模利用。Huntress 截至周四表示，2,724 家客户组织的逾 3,000 台服务器已“受影响”；安全人员建议，凡未在补丁发布后数小时内完成安装的服务器都应视为已遭入侵。周末又出现新一轮攻击：多份报告称，多达 90 个美国政府 .gov 站点被植入可提供持久管理员权限的 webshell，另有报告发现近 600 个由 NemesIIS 产生的 webshell，分布在商业、教育、政府和医疗相关基础设施中。研究人员称，攻击者很可能使用了能力强大的 AI 辅助框架。",
+              "source": "rss · Ars Technica · 12月14日 21:38",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "NemesIIS（CVE-2026-142748）是 Microsoft .NET Framework 中 ASP.NET 的未授权远程代码执行漏洞，攻击者可通过 Windows 自带的 IIS 网页服务器远程触发，CVSS 评分为 9.8。据安全厂商记录，微软在 2026 年 12 月 8 日的 .NET Framework 月度更新中修复了该漏洞，随后相关攻击迅速出现，防御方建议同时排查 webshell 并轮换可能泄露的机器密钥。"
+                },
+                {
+                  "title": "影响",
+                  "content": "对仍运行易受攻击 IIS 服务器的机构而言，仅安装补丁可能不足以排除入侵：报道引述安全人员的建议是，未在补丁发布后数小时内完成修复的服务器应按已失陷处理，并排查 webshell 等持久化访问手段。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "NemesIIS ( CVE - 2026 - 142748 ) FAQ: IIS and ASP.NET RCE | Tenable",
+                  "url": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework"
+                },
+                {
+                  "title": "NemesIIS Is Being Mass-Exploited: Patch IIS , Rotate... | Ackatec",
+                  "url": "https://ackatec.com/blog/nemesiis-cve-2026-142748-iis-patch-rotate-machine-keys"
+                }
+              ],
+              "tags": [
+                "security",
+                "vulnerability",
+                "Windows",
+                "IIS",
+                "exploitation"
+              ]
+            },
+            {
+              "id": "item-tech-news-4",
+              "title": "GPT-6.3 Astra 视频与 3D 建模能力获用户称赞",
+              "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+              "score": 7,
+              "content": "Simon Willison 的博文称，GPT-6.3 Astra 在视频创作和 3D 建模方面表现突出，Hacker News 评论者也分享了其在这两类任务上的使用体验。评论提到，有用户用同一套“汽车碰撞模拟”基准比较 Astra 6.3、Astra 6.2 和 Fable 5.2，并称 6.3 的结果明显更好；另有用户表示，在二战工业设计 3D 建模中，Astra 6.3 已领先于此前表现最好的 Claude Opus 5.5，且相同工作量只消耗其每月 200 美元额度中的约 20%–30%。这些说法均为用户自述和演示，目前没有可验证的基准数据或技术细节，成本比较也未经受控评测。",
+              "source": "hackernews · bigwheels · 12月15日 00:41 · 社区讨论",
+              "discussion": {
+                "label": "社区讨论",
+                "url": "https://news.ycombinator.com/item?id=50899404"
+              },
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "GPT-6.3 Astra 是 OpenAI 的旗舰推理模型，OpenAI 的 API 文档将其定位为面向复杂编程、视觉设计和研究的推理模型，强调它能遵循项目约定、检查自身输出，并在检查失败时尝试不同方法。第三方模型信息页称其于 2026 年 12 月 11 日发布，上下文窗口为 105 万 token，最高输出 12.8 万 token。"
+                },
+                {
+                  "title": "开发者影响",
+                  "content": "对开发者而言，最具体的决策依据是 OpenRouter 上列出的 API 计费：GPT-6.3 Astra 输入 $8.00/百万 token、输出 $40.00/百万 token，缓存读取 $0.40/百万、缓存写入 $10.00/百万，网页搜索 $10.00/千次调用。输出单价是输入的 5 倍，因此以大量生成代码、视频脚本或 3D 资产为主的流水线应先用实际 token 消耗核算成本。评论区提到的“从一周额度降到 20%–30% 订阅额度”只是个人体感而非测量结果，在把它换算成预算前应以自有任务实测；同时，第三方榜单声称其位列第 2，但被标注为“估算”证据状态，不宜作为选型依据。"
+                },
+                {
+                  "title": "社区讨论",
+                  "content": "评论区主要分享个人使用体验：有人称 Astra 6.3 在自建视频基准和工业 3D 设计中明显强于前代及其他模型，并大幅降低额度消耗；也有人指出，其生成的 3D 场景虽然细节和规模惊人，仍存在人类一眼可见的错误，部分区域还明显变慢。上述评价均为个人演示和主观判断，未提供可复核的量化指标。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "GPT - 6 . 3 Astra Model | OpenAI API",
+                  "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+                },
+                {
+                  "title": "GPT - 6 . 3 Astra API: 1.05M-Context Reasoning Model | Kie.ai",
+                  "url": "https://kie.ai/gpt-6-3-astra"
+                },
+                {
+                  "title": "GPT - 6 . 3 Astra Benchmarks & Pricing (December 2026)",
+                  "url": "https://benchlm.ai/models/gpt-6-3-astra"
+                },
+                {
+                  "title": "GPT - 6 . 3 Astra - API Pricing & Benchmarks | OpenRouter",
+                  "url": "https://openrouter.ai/openai/gpt-6.3-astra"
+                }
+              ],
+              "tags": [
+                "multimodal AI",
+                "video generation",
+                "3D modeling",
+                "model benchmarks",
+                "developer tooling"
+              ]
+            },
+            {
+              "id": "item-tech-news-5",
+              "title": "项目用 MacBook 运动传感器还原键入内容",
+              "url": "https://github.com/ds-kimi/keytremor",
+              "score": 7,
+              "content": "GitHub 上的 keytremor 项目演示了如何从 MacBook 内置的惯性测量单元（IMU）恢复用户键入的内容，属于利用传感器侧信道的概念验证。它针对配备此类传感器的 MacBook；现有材料没有给出识别准确率、适用条件，或是否已形成可直接利用的攻击。该分析将其视为聚焦的研究演示，而不是已经投入实际攻击的成熟工具。",
+              "source": "hackernews · daRealDodo · 12月14日 20:43 · 社区讨论",
+              "discussion": {
+                "label": "社区讨论",
+                "url": "https://news.ycombinator.com/item?id=50896804"
+              },
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "这类基于振动的输入侧信道已有先例：2011 年发表的 (sp)iPhone 研究显示，手机加速度计即使只是放在键盘旁，也能从按键振动中恢复输入文本，媒体报道其完整句子识别准确率最高约 80%。keytremor 把这一思路用于 MacBook 内置的运动传感器，而非外部手机或麦克风。"
+                },
+                {
+                  "title": "影响",
+                  "content": "对配备该传感器的 MacBook 用户而言，风险在于有 IMU 访问权限的应用可能把按键引起的振动当作输入侧信道；对开发者而言，如果 Apple 因这类隐私担忧收紧传感器访问，依赖该传感器的现有功能将面临兼容性影响。"
+                },
+                {
+                  "title": "社区讨论",
+                  "content": "评论者把这看作一条已有脉络：有人提到基于麦克风的声学键盘记录，认为可先分离按键声再通过替换密码恢复文本；也有人引用 2011 年 (sp)iPhone 在键盘旁用 100 Hz 加速度计恢复单词的工作，以及项目所依据的 arXiv:2609.21569 原始论文。另有尝试过类似方法的评论者称其模型表现相近，并希望 Apple 不要完全锁定 IMU 访问，以保留实用应用。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "(sp)iPhone: Decoding vibrations from nearby keyboards using ...",
+                  "url": "https://www.researchgate.net/publication/221609349_spiPhone_Decoding_vibrations_from_nearby_keyboards_using_mobile_phone_accelerometers"
+                },
+                {
+                  "title": "iPhone turned into spiPhone: Smartphone senses nearby ...",
+                  "url": "https://www.sciencedaily.com/releases/2011/10/111018131345.htm"
+                }
+              ],
+              "tags": [
+                "security",
+                "side-channel",
+                "macOS",
+                "motion-sensors",
+                "privacy"
+              ]
+            },
+            {
+              "id": "item-tech-news-6",
+              "title": "Marcotte 批评监控式 AI 功能，社区点名 Figma",
+              "url": "https://ethanmarcotte.com/wrote/no-home/",
+              "score": 7,
+              "content": "设计师 Ethan Marcotte 发表文章《No Home》，批评产品团队在用户未要求甚至未同意的情况下推出带有监控意味的 AI 功能，并追问团队内部是否有人提出异议。文章在 Hacker News 引发讨论，评论者将批评具体指向 Figma 的 AI 功能，称其在画布上弹出并伴随蓝色麦克风标识，认为这类行为应被明确点名。还有评论认为，产品管理日益以参与度、增长和留存等指标为导向，导致不受欢迎的功能被强加给用户。",
+              "source": "hackernews · mikhael · 12月14日 18:15 · 社区讨论",
+              "discussion": {
+                "label": "社区讨论",
+                "url": "https://news.ycombinator.com/item?id=50894248"
+              },
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "Ethan Marcotte 的文章以“我只是在屏幕上移动矩形，却遭遇音频监控”这一场景切入，指向设计工具中嵌入的音频相关 AI 功能；Hacker News 讨论则把 Figma 画布上的“AI sparkle”按钮和蓝色麦克风提示作为具体例子。争议的核心是这类功能如何被触发、是否默认开启，以及产品团队在采用率和留存指标下如何对待用户同意。"
+                },
+                {
+                  "title": "权限与归责",
+                  "content": "对于在团队协作中使用 Figma AI 的组织，Figma 的 AI 条款规定：通过客户或授权用户账户发起的 Agentic Task 被视为客户自身的行为，客户并授权 Figma 作为代理执行。这意味着管理员需要限制哪些账户能发起此类任务并审查授权范围，否则相关操作的责任会落在客户一侧。"
+                },
+                {
+                  "title": "社区讨论",
+                  "content": "多位评论者不认同文章不点名具体应用的克制，直接点名 Figma 的 AI 功能，并主张不良行为应被公开指出。另有评论将问题归因于产品管理的职业化，认为参与度、增长和留存等指标促使团队强推用户不需要的功能；也有用户提到苹果音乐的新歌过渡功能默认开启，令其产生被侵入感。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "No home. — Ethan Marcotte",
+                  "url": null
+                },
+                {
+                  "title": "Figma AI Terms",
+                  "url": "https://www.figma.com/legal/ai-terms/"
+                }
+              ],
+              "tags": [
+                "AI feature creep",
+                "product design ethics",
+                "surveillance UX",
+                "Figma",
+                "tech industry critique"
+              ]
+            },
+            {
+              "id": "item-tech-news-7",
+              "title": "调查称 Kryptos Logic 代码被用于 Predator 间谍软件",
+              "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+              "score": 7,
+              "content": "据 Lighthouse Reports 的一项调查，美国网络安全公司 Kryptos Logic 提供的代码被用于 Predator 间谍软件。该报道将一家美国安全供应商与商用监控工具的漏洞利用供应链联系起来，并提出关于零日漏洞交易和出口管制执法的疑问。就现有信息看，报道的重点是揭示这一供应关系及其监管问题，并未认定 Kryptos Logic 违反法律。",
+              "source": "hackernews · bhrlady · 12月14日 17:30 · 社区讨论",
+              "discussion": {
+                "label": "社区讨论",
+                "url": "https://news.ycombinator.com/item?id=50893491"
+              },
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "Predator 是 Intellexa 的商业间谍软件，远程攻破手机通常依赖零日漏洞利用代码。与本次调查一同发布的 Amnesty International Security Lab 技术报告称，至少有 2021 至 2024 年间用于 iOS 和 Android 目标的漏洞利用被归因于 Kryptos Logic，并指 Intellexa 的 DarkSword 漏洞利用使用了与 Kryptos Logic iOS 材料相关的源代码。"
+                },
+                {
+                  "title": "合规审查压力",
+                  "content": "对于采购商用监控软件或提供漏洞利用代码的机构，这一报道把供应商代码来源与出口合规记录推到了尽职调查的前台；不过，是否构成违规仍取决于代码交付方式、许可条件及相关出口规定，报道未给出违法结论。"
+                },
+                {
+                  "title": "监管疑问与技术报告",
+                  "content": "评论区有人以反洗钱合规经验作对比，追问美国对非公开漏洞利用软件交易的法律限制及执法资源；另有评论者提到，国际特赦组织已发布技术报告，分析 Kryptos Logic 向 Intellexa 提供的漏洞利用代码。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "Hidden Exploits - Lighthouse Reports",
+                  "url": "https://www.lighthousereports.com/investigation/hidden-exploits/"
+                },
+                {
+                  "title": "Amnesty: US and UK firms linked to spyware human rights abuses",
+                  "url": "https://www.amnesty.org/en/latest/news/2026/12/spyware-supply-chain-abuses/"
+                },
+                {
+                  "title": "The Spyware Supply Chain: behind Intellexa's zero-day arsenal - Amnesty International Security Lab",
+                  "url": null
+                },
+                {
+                  "title": "Amnesty exposes US and UK firms fuelling supply chains tied to human rights abuses",
+                  "url": null
+                }
+              ],
+              "tags": [
+                "cybersecurity",
+                "spyware",
+                "zero-day exploits",
+                "export controls",
+                "investigative journalism"
+              ]
+            },
+            {
+              "id": "item-tech-news-8",
+              "title": "OpenAI 展示 Skydive 语音免手操作电脑演示",
+              "url": "https://openai.com/index/meet-skydive/",
+              "score": 7,
+              "content": "OpenAI 展示了一段名为 Skydive 的产品演示，内容是用语音免手动操作电脑。现有材料只把它描述为演示，未说明支持哪些系统、是否已经可用，也没有可核实的精度或性能数据。对希望用语音完成桌面操作的用户来说，这展示了一种交互方向，但尚不足以判断其实际可用性。",
+              "source": "hackernews · amima · 12月14日 19:02 · 社区讨论",
+              "discussion": {
+                "label": "社区讨论",
+                "url": "https://news.ycombinator.com/item?id=50895017"
+              },
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "Skydive 是 OpenAI 的一项功能，让 ChatGPT 实时查看并操作 Mac，用户可通过文字或语音指令下达任务，并在其工作时进行引导。据 OpenAI 的说明，在语音模式下，Skydive 会实时看到屏幕画面并听到麦克风音频，甚至可以在用户仍在说话时开始点击、输入或滚动。"
+                },
+                {
+                  "title": "使用者的精确度与控制权权衡",
+                  "content": "对考虑用语音替代键鼠的桌面用户而言，最直接的影响是精确编辑和纠错仍需回退到键盘：有评论者称语音（包括语音转文字）在精确输入上远不如键盘可靠，早期反应中也有对成本和重大操作失误的担忧。在权限边界、撤销与错误恢复机制得到说明之前，需要精细操作的场景宜保留键鼠作为兜底。"
+                },
+                {
+                  "title": "社区讨论",
+                  "content": "Hacker News 评论者对语音操作的实际体验和代价看法不一：有人表示自己用键盘比用语音更精确，并指出演示中的人物毫无犹豫，不像真实创作中的试探过程；也有人担心把电脑控制权交给 OpenAI 等私营公司会带来依赖问题。还有评论认为，讨论不应只停留在个人使用偏好，还应考虑那些可能更需要这种免手操作方式的人群。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "Meet Skydive | OpenAI",
+                  "url": "https://openai.com/index/meet-skydive/"
+                },
+                {
+                  "title": "Skydive | ChatGPT Learn",
+                  "url": "https://learn.chatgpt.com/docs/features/skydive"
+                },
+                {
+                  "title": "Iron Man memes and astonishment: The first reactions are in for Skydive, OpenAI’s ‘game-changer’ new release",
+                  "url": null
+                }
+              ],
+              "tags": [
+                "OpenAI",
+                "voice interfaces",
+                "human-computer interaction",
+                "AI assistants",
+                "product demo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "engineering-news",
+          "name": "机械与工科",
+          "items": [
+            {
+              "id": "item-engineering-news-1",
+              "title": "机器人需靠仿真强化学习掌握物理动作",
+              "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
+              "score": 6,
+              "content": "MIT 副教授、Eka Robotics 联合创始人 Pulkit Agrawal 在观点文章中提出，机器人已能借助前沿模型完成高层规划，但物理执行仍不够快、不够可靠，单靠语义理解、互联网数据或观看人类操作无法解决。文章认为，遥操作、人类视频和力传感手套等模仿数据无法提供机器自身手部所需的接触力与纠错经验，因为机器手在质量、刚度和形状上与人手不同；应让控制器在仿真中通过强化学习反复练习，并主动加入摩擦、刚度、重量变化和故障扰动。作者称，其实验室的仿真装配任务中，纯模仿在 10 万次示范后成功率停在约 80%，让机器人自行动作并纠正可达到约 90%，而直接训练接触强化学习控制器从 50 次示范起达到 98%；文章还提到，谷歌声称 Gemini 4 Argon 能从单张照片构建桌面物理仿真并生成逾 4500 个训练回合，使真实任务成功率由 56% 升至 75%。不过文章强调，仿真只是练习场，真正的检验仍是在真实机器人上以全速完成任务，而将前沿模型用于规划、把接触控制作为训练重点，是作者及其公司的方向。",
+              "source": "rss · MIT Technology Review · 12月15日 08:24",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "过去几年，机器人执行层的训练主要依赖遥操作示教：由人操控机器人完成任务，再让系统模仿这些动作，这也是当前机器人数据采集的主流路线。与此同时，Google 在 2026 年 10 月发布 Gemini 4 Argon，并将其定位为具备物理推理、零样本控制和 Real2Sim 能力的机器人模型；本文正是在这种“规划能力强、执行能力弱”的背景下，主张用仿真强化学习补齐接触控制与失败恢复能力。"
+                },
+                {
+                  "title": "工程启示",
+                  "content": "对机器人团队而言，这意味着仅增加遥操作示范或人类视频的数据规模可能不足以跨过可靠性门槛；更具体的工程重点是用少量示范启动仿真强化学习、训练能感知接触力并从扰动中恢复的控制器，并把真机全速验证作为验收条件。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "Gemini 4 Argon for Robotics - Google Developers Blog",
+                  "url": "https://developers.googleblog.com/gemini-4-argon-for-robotics/"
+                }
+              ],
+              "tags": [
+                "robotics",
+                "robot learning",
+                "motion control",
+                "embodied AI",
+                "engineering analysis"
+              ]
+            },
+            {
+              "id": "item-engineering-news-2",
+              "title": "京报网报道称采摘机器人可推理叶片遮挡并从下方下剪",
+              "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9HakY5bHBnTGJnMmlmczh5X2VUMGs1X1JzNlBXZjlzOGhNWnhwbkhNdmZBMlBEQWg4ekZEbFNMNWFqSlZ0UGg5dDhLS3JKVzRRRFM4cmVmeWJMMnZiWDRrTEZtSTRlZmpNTmdtU2NPUEJfQQ?oc=5",
+              "score": 6,
+              "content": "京报网的一篇报道在标题中称，一种采摘机器人在果实被叶片遮挡时能够进行“推理”，并改从下方下剪完成采摘。所提供的内容只有标题和链接，没有正文，因此没有给出研发单位、机器人型号、感知与规划方法、适用作物、试验条件或成功率等任何细节。报道所说的能力对应农业采摘中真实存在的难点，即遮挡条件下的目标识别与切割/抓取规划，但仅凭现有信息无法核实其实现方式与实际表现。",
+              "source": "rss · Google News 中文 · 机械与智造 · 12月15日 05:11",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "遮挡条件下的采摘规划",
+                  "content": "采摘机器人通常要先通过视觉定位果实和果柄，但叶片遮挡会遮住切割点，使感知与抓取、切割规划必须在目标不能完整可见时进行。外部公开资料显示，已有报道介绍过一种黄瓜采摘机器人，用单个舵机完成切割、夹持与拨叶，并在商业温室中测试；也有研究针对局部遮挡设计柑橘预抓取策略。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "AI for Cucumbers: How Robots Find Hidden Cut Points Under Leaves",
+                  "url": "https://www.linkedin.com/pulse/ai-cucumbers-how-robots-find-hidden-cut-points-under-leaves-kuzmenko-owy4f"
+                },
+                {
+                  "title": "Target-conditioned flow-matching policy for citrus harvesting robot ...",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13314948/"
+                }
+              ],
+              "tags": [
+                "agricultural robotics",
+                "robotic harvesting",
+                "manipulation planning",
+                "occlusion handling",
+                "AI reasoning"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "finance-news",
+          "name": "财经新闻",
+          "items": [
+            {
+              "id": "item-finance-news-1",
+              "title": "中国 11 月固定资产投资降幅扩大，主要经济指标不及预期",
+              "url": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
+              "score": 8,
+              "content": "中国 11 月主要经济指标普遍低于经济学家预期，前 11 个月固定资产投资同比下降 8.9%，为 2020 年 4 月以来最大降幅，降幅超过 LSEG 调查经济学家预期的 8.3%。",
+              "source": "rss · CNBC Finance · 12月15日 03:30",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "房地产投资前 11 个月同比下降 22.1%，降幅较前 10 个月的 21.6%扩大，继续拖累这个全球第二大经济体；国家统计局称国际环境依然复杂严峻、经济转型仍面临不少困难，并呼吁实施“积极有为”的宏观政策。"
+                }
+              ],
+              "references": [],
+              "tags": [
+                "China economy",
+                "fixed-asset investment",
+                "retail sales",
+                "real estate",
+                "macro policy"
+              ]
+            },
+            {
+              "id": "item-finance-news-2",
+              "title": "美国 24 州起诉 CFTC 寻求推翻预测市场监管规则",
+              "url": "https://www.cnbc.com/2026/12/14/24-states-challenge-cftcs-prediction-market-rule.html",
+              "score": 7,
+              "content": "一个由美国 24 个州组成的跨党派联盟周一起诉美国商品期货交易委员会（CFTC），要求法院推翻其新敲定的预测市场监管规则，指该规则越权并侵蚀各州博彩监管权。各州在诉状中称，该规则允许在联邦交易所进行体育博彩，偏离长期立场，应予撤销。",
+              "source": "rss · CNBC Finance · 12月15日 00:06",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "美国商品期货交易委员会（CFTC）于 12 月 4 日敲定这项规则（6 月首次提出），其中将体育赛事合约界定为受联邦监管的“互换”（swaps）；在公开征求意见期间，44 个州的总检察长曾联名反对该提案。"
+                },
+                {
+                  "title": "影响",
+                  "content": "案件结果将决定体育相关事件合约受联邦衍生品规则还是州博彩法管辖，直接影响 Kalshi 等预测市场平台和各州博彩监管机构。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "CFTC finalizes rules for reviewing prediction-market event ...",
+                  "url": "https://www.cnbc.com/2026/12/04/cftc-prediction-market-event-contract-rule.html"
+                }
+              ],
+              "tags": [
+                "prediction markets",
+                "CFTC",
+                "sports betting",
+                "regulation",
+                "state attorneys general"
+              ]
+            },
+            {
+              "id": "item-finance-news-3",
+              "title": "圣路易斯联储主席穆萨莱姆预计还需“几次”加息以抑制通胀",
+              "url": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+              "score": 7,
+              "content": "圣路易斯联储主席阿尔贝托·穆萨莱姆表示，他预计还需要“几次”加息，并在明年春季前继续推进，才能把通胀拉回美联储 2%的目标；此前联邦公开市场委员会已批准加息 25 个基点，为 9 月以来第二次。",
+              "source": "rss · CNBC Finance · 12月14日 14:31",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "美联储上周将基准利率上调 0.25 个百分点，这是自 9 月以来的第二次加息；美国通胀已连续 5 年半以上高于 2%的目标。圣路易斯联储行长穆萨莱姆今年不是联邦公开市场委员会（FOMC）的投票委员，但参加议息会议并提交利率预测，要等到 2028 年才恢复投票权。"
+                },
+                {
+                  "title": "影响",
+                  "content": "若后续加息按预期落地，信用卡、汽车贷款等浮动利率借贷的借款人还款成本将上升；据 Thornhill Financial Services 的市场评论，市场已对美联储更偏紧缩的利率展望作出负面反应，金融条件随之收紧。"
+                }
+              ],
+              "references": [
+                {
+                  "title": "Who Is Alberto Musalem? St. Louis Fed President and CEO",
+                  "url": null
+                },
+                {
+                  "title": "Fed interest rate decision December 2026: Live updates",
+                  "url": null
+                },
+                {
+                  "title": "Market Commentary | December 14th, 2026 - Thornhill Financial Services",
+                  "url": null
+                }
+              ],
+              "tags": [
+                "monetary policy",
+                "Federal Reserve",
+                "interest rates",
+                "inflation",
+                "US economy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tech-blog",
+          "name": "科技博客",
+          "items": [
+            {
+              "id": "item-tech-blog-1",
+              "title": "TensorRT LLM 在 MLPerf v6.1 强化学习 rollout 中的优化",
+              "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+              "score": 7,
+              "content": "",
+              "source": "rss · NVIDIA Technical Blog · 12月14日 17:00",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "在 MLPerf Training v6.1 新增的 Qwen3.5 397B GRPO 基准中，强化学习 rollout 往往成为端到端训练瓶颈；NVIDIA 报告称，以 TensorRT LLM 为 rollout 引擎的 Vera Rubin 提交在 56、64 和 1024 GPU 规模上取得了最快训练时间。"
+                },
+                {
+                  "title": "方案",
+                  "content": "作者的关键判断是：rollout 优化不同于在线服务，目标是在训练器步时决定的延迟预算内，用尽量少的 GPU 让每步收齐 512 条轨迹。其流程先由训练器步时和最大并发推导延迟预算，并限制 rollout 至多领先四步（在途或等待轨迹上限为 5×512），再比较聚合式 TEP 与分离式 DEP 的每 GPU 吞吐—延迟曲线：预算宽松时 DEP 更高效，预算紧张时 TEP 延迟更低但更耗 GPU，因此 56/64 GPU 采用分离式、1024 GPU 采用聚合式。分离式部署中，预填充服务器被压缩到四卡，同样八卡时两个四卡服务器比一个八卡服务器缩短 35% 的上下文路径时间，同时两侧利用率控制在 70% 以下以减少排队。工程优化包括：将注意力数据并行的每步同步合并为两次，使迭代快约 16%；用分段 CUDA 图和多节点 all-reduce 分别把 64 GPU 聚合运行的端到端时间降低约 24% 和 11%；融合 GDN 小算子并为混合批次 decode token 提供专用路径，使混合迭代中位主机时间下降 16–19%；通过 nccl_reshard 的 shard-to-shard 权重更新，把小规模 refit 从约 21 秒降至 2.5 秒（约 88%）。这些改动支撑了 NVIDIA 报告的 56 GPU 28.47 分钟及 Nebius 64 GPU 24.82 分钟成绩，但它们是特定 MLPerf 配方下的厂商提交结果，不能直接外推为普遍性能。"
+                },
+                {
+                  "title": "启示",
+                  "content": "RL rollout 应围绕训练器的延迟预算和最小 GPU 占用进行设计，而非套用在线推理的吞吐指标；布局选择与主机开销优化需要随并发、模型结构和部署规模共同权衡。"
+                }
+              ],
+              "references": [],
+              "tags": [
+                "reinforcement learning",
+                "LLM inference",
+                "MLPerf",
+                "TensorRT LLM",
+                "performance tuning"
+              ]
+            },
+            {
+              "id": "item-tech-blog-2",
+              "title": "用编码代理搜索可复用 MIP 算法",
+              "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+              "score": 6,
+              "content": "",
+              "source": "rss · NVIDIA Technical Blog · 12月14日 17:00",
+              "discussion": null,
+              "blocks": [
+                {
+                  "title": "背景",
+                  "content": "改进混合整数规划（MIP）求解往往需要反复尝试模型重构、求解器参数和定制启发式，手工探索成本很高。作者介绍 NVIDIA 的 cuopt-mip-algorithm-discovery 技能，让编码代理在 cuOpt 上自动开展这类研究。"
+                },
+                {
+                  "title": "方案",
+                  "content": "该技能要求用户提供开发实例、单实例时限、目标硬件和研究预算，代理随后循环提出假设、编写程序并在开发实例上评估，围绕最优性差距、原始目标和对偶界记录结果。以 FrontierOR 的 carvalho2022 生产排程任务为例，代理在 3 小时预算、4 张 H100 的节点上开展约 40 次实验（每次单卡、16 线程、10 分钟）：先把弱 big-M 约束收紧，使差距从 91% 降至 11%，再加入批量生产不等式和基于 cuOpt 子问题的邻域搜索启发式，降至 2.6%。作者报告，在四组留出实例上，最终程序把平均最优性差距从默认设置的 86.2% 降到 0.67%，研究耗时 2.5 小时、API 成本约 32 美元；在 16 个任务、64 个留出实例上，不同代理分别在其中 37 个和 23 个达到最优。作者同时提醒，代理生成的对偶界可能有误，且需警惕过拟合、代码过度复杂和输入接口脆弱，生产前应人工核查、简化并更充分验证。"
+                },
+                {
+                  "title": "启示",
+                  "content": "作者的结论是，编码代理能有效搜索可复用的 MIP 算法，其价值在于把研究循环自动化；但生产落地仍取决于专家对界、泛化性和实现稳健性的严格验证。"
+                }
+              ],
+              "references": [],
+              "tags": [
+                "mixed-integer programming",
+                "coding agents",
+                "algorithm discovery",
+                "NVIDIA cuOpt",
+                "validation"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
