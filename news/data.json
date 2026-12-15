@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T13:08:14.453Z",
+  "updated_at": "2026-12-15T13:20:08.900Z",
   "source": "abto-467/horizon",
   "digests": [
     {
@@ -19,7 +19,9 @@
               "url": "https://rfd.shared.oxide.computer/rfd/0801",
               "score": 8,
               "content": "Oxide 的 RFD 0801 讨论内部技术评审实践，其中第 4.2 节批评让 LLM 代写代码注释：撰写注释本可迫使作者检验思路、完成第一层自我评审，交给模型会削弱这一环节，而模型文风中明显的“机器痕迹”也会增加他人评审负担。该文在 Hacker News 上引发了关于 AI 辅助代码评审和工程文化的讨论。由于未随附 RFD 全文，其具体流程改动和适用范围在现有材料中仍不完整。",
-              "source": "hackernews · steveklabnik · 12月14日 19:25 · 社区讨论",
+              "source": "hackernews · steveklabnik · 12月14日 19:25",
+              "sourceType": "hackernews",
+              "sourceTypeLabel": "Hacker News",
               "discussion": {
                 "label": "社区讨论",
                 "url": "https://news.ycombinator.com/item?id=50895419"
@@ -66,7 +68,9 @@
               "url": "https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/",
               "score": 8,
               "content": "一篇原发布于 2021 年的技术文章近日在 Hacker News 上重新出现，作者称通过性能剖析把 GTA Online 的加载时间缩短了 70%。文章将瓶颈指向启动过程中的浪费性字符串解析和低效模式，这是对既有排查过程的复述，并非厂商发布的新补丁或新版本。对关注启动性能的玩家和开发者而言，它的价值在于展示了如何从端到端剖析定位到具体解析热点。",
-              "source": "hackernews · ohy · 12月14日 18:00 · 社区讨论",
+              "source": "hackernews · ohy · 12月14日 18:00",
+              "sourceType": "hackernews",
+              "sourceTypeLabel": "Hacker News",
               "discussion": {
                 "label": "社区讨论",
                 "url": "https://news.ycombinator.com/item?id=50893962"
@@ -97,6 +101,8 @@
               "score": 8,
               "content": "微软本月补丁日修复的 Windows IIS 远程代码执行漏洞 NemesIIS（CVE-2026-142748，CVSS 9.8）在补丁发布数小时内即遭到大规模利用。Huntress 截至周四表示，2,724 家客户组织的逾 3,000 台服务器已“受影响”；安全人员建议，凡未在补丁发布后数小时内完成安装的服务器都应视为已遭入侵。周末又出现新一轮攻击：多份报告称，多达 90 个美国政府 .gov 站点被植入可提供持久管理员权限的 webshell，另有报告发现近 600 个由 NemesIIS 产生的 webshell，分布在商业、教育、政府和医疗相关基础设施中。研究人员称，攻击者很可能使用了能力强大的 AI 辅助框架。",
               "source": "rss · Ars Technica · 12月14日 21:38",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
@@ -132,7 +138,9 @@
               "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
               "score": 7,
               "content": "Simon Willison 的博文称，GPT-6.3 Astra 在视频创作和 3D 建模方面表现突出，Hacker News 评论者也分享了其在这两类任务上的使用体验。评论提到，有用户用同一套“汽车碰撞模拟”基准比较 Astra 6.3、Astra 6.2 和 Fable 5.2，并称 6.3 的结果明显更好；另有用户表示，在二战工业设计 3D 建模中，Astra 6.3 已领先于此前表现最好的 Claude Opus 5.5，且相同工作量只消耗其每月 200 美元额度中的约 20%–30%。这些说法均为用户自述和演示，目前没有可验证的基准数据或技术细节，成本比较也未经受控评测。",
-              "source": "hackernews · bigwheels · 12月15日 00:41 · 社区讨论",
+              "source": "hackernews · bigwheels · 12月15日 00:41",
+              "sourceType": "hackernews",
+              "sourceTypeLabel": "Hacker News",
               "discussion": {
                 "label": "社区讨论",
                 "url": "https://news.ycombinator.com/item?id=50899404"
@@ -183,7 +191,9 @@
               "url": "https://github.com/ds-kimi/keytremor",
               "score": 7,
               "content": "GitHub 上的 keytremor 项目演示了如何从 MacBook 内置的惯性测量单元（IMU）恢复用户键入的内容，属于利用传感器侧信道的概念验证。它针对配备此类传感器的 MacBook；现有材料没有给出识别准确率、适用条件，或是否已形成可直接利用的攻击。该分析将其视为聚焦的研究演示，而不是已经投入实际攻击的成熟工具。",
-              "source": "hackernews · daRealDodo · 12月14日 20:43 · 社区讨论",
+              "source": "hackernews · daRealDodo · 12月14日 20:43",
+              "sourceType": "hackernews",
+              "sourceTypeLabel": "Hacker News",
               "discussion": {
                 "label": "社区讨论",
                 "url": "https://news.ycombinator.com/item?id=50896804"
@@ -226,7 +236,9 @@
               "url": "https://ethanmarcotte.com/wrote/no-home/",
               "score": 7,
               "content": "设计师 Ethan Marcotte 发表文章《No Home》，批评产品团队在用户未要求甚至未同意的情况下推出带有监控意味的 AI 功能，并追问团队内部是否有人提出异议。文章在 Hacker News 引发讨论，评论者将批评具体指向 Figma 的 AI 功能，称其在画布上弹出并伴随蓝色麦克风标识，认为这类行为应被明确点名。还有评论认为，产品管理日益以参与度、增长和留存等指标为导向，导致不受欢迎的功能被强加给用户。",
-              "source": "hackernews · mikhael · 12月14日 18:15 · 社区讨论",
+              "source": "hackernews · mikhael · 12月14日 18:15",
+              "sourceType": "hackernews",
+              "sourceTypeLabel": "Hacker News",
               "discussion": {
                 "label": "社区讨论",
                 "url": "https://news.ycombinator.com/item?id=50894248"
@@ -269,7 +281,9 @@
               "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
               "score": 7,
               "content": "据 Lighthouse Reports 的一项调查，美国网络安全公司 Kryptos Logic 提供的代码被用于 Predator 间谍软件。该报道将一家美国安全供应商与商用监控工具的漏洞利用供应链联系起来，并提出关于零日漏洞交易和出口管制执法的疑问。就现有信息看，报道的重点是揭示这一供应关系及其监管问题，并未认定 Kryptos Logic 违反法律。",
-              "source": "hackernews · bhrlady · 12月14日 17:30 · 社区讨论",
+              "source": "hackernews · bhrlady · 12月14日 17:30",
+              "sourceType": "hackernews",
+              "sourceTypeLabel": "Hacker News",
               "discussion": {
                 "label": "社区讨论",
                 "url": "https://news.ycombinator.com/item?id=50893491"
@@ -320,7 +334,9 @@
               "url": "https://openai.com/index/meet-skydive/",
               "score": 7,
               "content": "OpenAI 展示了一段名为 Skydive 的产品演示，内容是用语音免手动操作电脑。现有材料只把它描述为演示，未说明支持哪些系统、是否已经可用，也没有可核实的精度或性能数据。对希望用语音完成桌面操作的用户来说，这展示了一种交互方向，但尚不足以判断其实际可用性。",
-              "source": "hackernews · amima · 12月14日 19:02 · 社区讨论",
+              "source": "hackernews · amima · 12月14日 19:02",
+              "sourceType": "hackernews",
+              "sourceTypeLabel": "Hacker News",
               "discussion": {
                 "label": "社区讨论",
                 "url": "https://news.ycombinator.com/item?id=50895017"
@@ -374,6 +390,8 @@
               "score": 6,
               "content": "MIT 副教授、Eka Robotics 联合创始人 Pulkit Agrawal 在观点文章中提出，机器人已能借助前沿模型完成高层规划，但物理执行仍不够快、不够可靠，单靠语义理解、互联网数据或观看人类操作无法解决。文章认为，遥操作、人类视频和力传感手套等模仿数据无法提供机器自身手部所需的接触力与纠错经验，因为机器手在质量、刚度和形状上与人手不同；应让控制器在仿真中通过强化学习反复练习，并主动加入摩擦、刚度、重量变化和故障扰动。作者称，其实验室的仿真装配任务中，纯模仿在 10 万次示范后成功率停在约 80%，让机器人自行动作并纠正可达到约 90%，而直接训练接触强化学习控制器从 50 次示范起达到 98%；文章还提到，谷歌声称 Gemini 4 Argon 能从单张照片构建桌面物理仿真并生成逾 4500 个训练回合，使真实任务成功率由 56% 升至 75%。不过文章强调，仿真只是练习场，真正的检验仍是在真实机器人上以全速完成任务，而将前沿模型用于规划、把接触控制作为训练重点，是作者及其公司的方向。",
               "source": "rss · MIT Technology Review · 12月15日 08:24",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
@@ -406,6 +424,8 @@
               "score": 6,
               "content": "京报网的一篇报道在标题中称，一种采摘机器人在果实被叶片遮挡时能够进行“推理”，并改从下方下剪完成采摘。所提供的内容只有标题和链接，没有正文，因此没有给出研发单位、机器人型号、感知与规划方法、适用作物、试验条件或成功率等任何细节。报道所说的能力对应农业采摘中真实存在的难点，即遮挡条件下的目标识别与切割/抓取规划，但仅凭现有信息无法核实其实现方式与实际表现。",
               "source": "rss · Google News 中文 · 机械与智造 · 12月15日 05:11",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
@@ -444,6 +464,8 @@
               "score": 8,
               "content": "中国 11 月主要经济指标普遍低于经济学家预期，前 11 个月固定资产投资同比下降 8.9%，为 2020 年 4 月以来最大降幅，降幅超过 LSEG 调查经济学家预期的 8.3%。",
               "source": "rss · CNBC Finance · 12月15日 03:30",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
@@ -467,6 +489,8 @@
               "score": 7,
               "content": "一个由美国 24 个州组成的跨党派联盟周一起诉美国商品期货交易委员会（CFTC），要求法院推翻其新敲定的预测市场监管规则，指该规则越权并侵蚀各州博彩监管权。各州在诉状中称，该规则允许在联邦交易所进行体育博彩，偏离长期立场，应予撤销。",
               "source": "rss · CNBC Finance · 12月15日 00:06",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
@@ -499,6 +523,8 @@
               "score": 7,
               "content": "圣路易斯联储主席阿尔贝托·穆萨莱姆表示，他预计还需要“几次”加息，并在明年春季前继续推进，才能把通胀拉回美联储 2%的目标；此前联邦公开市场委员会已批准加息 25 个基点，为 9 月以来第二次。",
               "source": "rss · CNBC Finance · 12月14日 14:31",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
@@ -545,6 +571,8 @@
               "score": 7,
               "content": "",
               "source": "rss · NVIDIA Technical Blog · 12月14日 17:00",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
@@ -576,6 +604,8 @@
               "score": 6,
               "content": "",
               "source": "rss · NVIDIA Technical Blog · 12月14日 17:00",
+              "sourceType": "rss",
+              "sourceTypeLabel": "RSS 媒体",
               "discussion": null,
               "blocks": [
                 {
