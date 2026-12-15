@@ -224,6 +224,46 @@
     white-space:nowrap;font-variant-numeric:tabular-nums;
   }
 
+  /* ---------- 来源筛选条 ---------- */
+  .source-bar{
+    display:flex;align-items:center;gap:10px;
+    margin:-14px 4px 24px;min-width:0;
+  }
+  .source-bar[hidden]{display:none}
+  .source-label{
+    flex:none;font-size:11.5px;font-weight:650;letter-spacing:.12em;
+    color:var(--ink-3);white-space:nowrap;
+  }
+  .source-strip{
+    display:flex;gap:6px;flex:1;min-width:0;
+    overflow-x:auto;scrollbar-width:none;padding:2px 0;
+  }
+  .source-strip::-webkit-scrollbar{display:none}
+  .source-chip{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    padding:4px 12px;border-radius:999px;
+    border:1px solid var(--nest-line);background:var(--nest);
+    color:var(--ink-2);font:inherit;font-size:12.5px;line-height:1.6;
+    white-space:nowrap;cursor:pointer;
+    transition:color .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease);
+  }
+  .source-chip:hover{color:var(--ink);border-color:rgba(158,200,255,.44)}
+  .source-chip .n{
+    font-size:11px;color:var(--ink-3);opacity:.9;
+    font-variant-numeric:tabular-nums;
+  }
+  .source-chip.on{
+    color:var(--accent);font-weight:650;
+    background:rgba(47,107,255,.08);
+    border-color:rgba(47,107,255,.32);
+  }
+  .source-chip.on .n{color:inherit;opacity:.72}
+  [data-theme="dark"] .source-chip:hover{border-color:rgba(198,170,255,.42)}
+  [data-theme="dark"] .source-chip.on{
+    color:#eadfff;background:rgba(160,107,255,.18);
+    border-color:rgba(198,170,255,.42);
+  }
+
   /* ---------- 日报头部 ---------- */
   .digest-head{
     display:flex;align-items:flex-end;justify-content:space-between;
@@ -287,6 +327,22 @@
   }
   .source a{color:var(--accent);text-decoration:none}
   .source a:hover{text-decoration:underline}
+  .source-badge{
+    display:inline-flex;align-items:center;
+    padding:1px 8px;border-radius:999px;
+    font-size:11px;font-weight:620;line-height:1.6;white-space:nowrap;
+    color:var(--src-c,var(--ink-2));
+    background:var(--src-bg,var(--nest));
+    border:1px solid var(--src-bd,var(--nest-line));
+  }
+  .source-badge[data-source="hackernews"]{--src-c:#2f6bff;--src-bg:rgba(47,107,255,.075);--src-bd:rgba(47,107,255,.24)}
+  .source-badge[data-source="reddit"]{--src-c:#0b8f7c;--src-bg:rgba(11,143,124,.075);--src-bd:rgba(11,143,124,.24)}
+  .source-badge[data-source="rss"]{--src-c:#4f63c9;--src-bg:rgba(79,99,201,.07);--src-bd:rgba(79,99,201,.22)}
+  .source-badge[data-source="github"]{--src-c:#3d4a63;--src-bg:rgba(61,74,99,.07);--src-bd:rgba(61,74,99,.22)}
+  [data-theme="dark"] .source-badge[data-source="hackernews"]{--src-c:#a9bcff;--src-bg:rgba(120,150,255,.16);--src-bd:rgba(160,180,255,.30)}
+  [data-theme="dark"] .source-badge[data-source="reddit"]{--src-c:#6fe0cf;--src-bg:rgba(60,200,180,.12);--src-bd:rgba(90,220,200,.26)}
+  [data-theme="dark"] .source-badge[data-source="rss"]{--src-c:#b9c2ff;--src-bg:rgba(120,135,255,.14);--src-bd:rgba(160,175,255,.28)}
+  [data-theme="dark"] .source-badge[data-source="github"]{--src-c:#c9d3ee;--src-bg:rgba(180,195,230,.10);--src-bd:rgba(200,215,245,.22)}
 
   .blocks{display:flex;flex-direction:column;gap:8px;margin:12px 0 0 34px}
   details{position:relative}
@@ -362,6 +418,7 @@
     .news-lead{font-size:13.5px}
     .nav-crumb{display:none}
     .news-meta{display:none}
+    .source-bar{margin:-8px 0 18px;gap:8px}
     .news-bar{padding:6px 8px}
     .item{padding:16px 16px 14px;border-radius:18px}
     .item-head{gap:10px}
@@ -413,6 +470,11 @@
     <div class="date-strip" id="dateStrip" role="tablist" aria-label="选择日期"></div>
     <div class="news-meta" id="newsMeta"></div>
   </section>
+
+  <div class="source-bar" id="sourceBar" hidden>
+    <span class="source-label">来源</span>
+    <div class="source-strip" id="sourceStrip" role="tablist" aria-label="按来源渠道筛选"></div>
+  </div>
 
   <div id="digestView" aria-live="polite">
     <div class="state-card glass">正在加载日报…</div>
@@ -491,10 +553,20 @@
     return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
-  var state = { digests: [], selected: null };
+  var state = { digests: [], selected: null, sourceFilter: null };
   var dateStrip = $('dateStrip');
   var newsMeta = $('newsMeta');
+  var sourceBar = $('sourceBar');
+  var sourceStrip = $('sourceStrip');
   var view = $('digestView');
+
+  var SOURCE_ORDER = ['hackernews', 'reddit', 'rss', 'github'];
+  var SOURCE_FALLBACK_LABELS = { hackernews: 'Hacker News', reddit: 'Reddit', rss: 'RSS 媒体', github: 'GitHub', other: '其他' };
+  function itemSourceType(item){ return (item && item.sourceType) ? item.sourceType : 'other'; }
+  function itemSourceLabel(item){
+    var t = itemSourceType(item);
+    return (item && item.sourceTypeLabel) || SOURCE_FALLBACK_LABELS[t] || t;
+  }
 
   function clearNode(n){ while(n.firstChild) n.removeChild(n.firstChild); }
 
@@ -530,7 +602,16 @@
 
     if(item.source){
       var src = el('p', 'source');
-      src.appendChild(el('span', null, item.source));
+      var st = itemSourceType(item);
+      var sBadge = el('span', 'source-badge', itemSourceLabel(item));
+      sBadge.setAttribute('data-source', st);
+      src.appendChild(sBadge);
+      // 来源行首段与徽章重复，展示时去掉首段（仅当首段与 sourceType 一致时）
+      var srcText = item.source;
+      if(st !== 'other' && srcText.indexOf(st + ' · ') === 0){
+        srcText = srcText.slice(st.length + 3);
+      }
+      src.appendChild(el('span', null, srcText));
       var du = item.discussion ? safeUrl(item.discussion.url) : null;
       if(du){
         src.appendChild(el('span', null, '·'));
@@ -606,23 +687,95 @@
       return;
     }
 
+    var filter = state.sourceFilter;
     (digest.groups || []).forEach(function(group){
+      var all = group.items || [];
+      var kept = filter ? all.filter(function(it){ return itemSourceType(it) === filter; }) : all;
+      if(!kept.length) return;
       var sec = el('section', 'group');
       if(group.id) sec.setAttribute('data-group', group.id);
       var ghead = el('div', 'group-head');
       ghead.appendChild(el('span', 'group-dot'));
       ghead.appendChild(el('h3', null, group.name || '未分组'));
-      ghead.appendChild(el('span', 'group-count', (group.items ? group.items.length : 0) + ' 条'));
+      var countText = kept.length === all.length ? (kept.length + ' 条') : (kept.length + ' / ' + all.length + ' 条');
+      ghead.appendChild(el('span', 'group-count', countText));
       sec.appendChild(ghead);
 
-      (group.items || []).forEach(function(item, i){
+      all.forEach(function(item, i){
+        if(filter && itemSourceType(item) !== filter) return;
         sec.appendChild(buildItem(item, i + 1));
       });
       view.appendChild(sec);
     });
   }
 
+  /* ---------- 来源筛选条 ---------- */
+  function collectSourceCounts(digest){
+    var counts = {};
+    if(!digest || digest.empty) return counts;
+    (digest.groups || []).forEach(function(g){
+      (g.items || []).forEach(function(it){
+        var t = itemSourceType(it);
+        counts[t] = (counts[t] || 0) + 1;
+      });
+    });
+    return counts;
+  }
+
+  function renderSourceBar(digest){
+    var counts = collectSourceCounts(digest);
+    var types = Object.keys(counts);
+    if(!digest || digest.empty || types.length < 2){
+      state.sourceFilter = null;
+      sourceBar.hidden = true;
+      clearNode(sourceStrip);
+      return;
+    }
+    if(state.sourceFilter && !counts[state.sourceFilter]) state.sourceFilter = null;
+
+    types.sort(function(a, b){
+      var ia = SOURCE_ORDER.indexOf(a), ib = SOURCE_ORDER.indexOf(b);
+      if(ia === -1) ia = 99;
+      if(ib === -1) ib = 99;
+      if(ia !== ib) return ia - ib;
+      return a.localeCompare(b);
+    });
+
+    var total = 0;
+    types.forEach(function(t){ total += counts[t]; });
+
+    clearNode(sourceStrip);
+    function addChip(type, label, n){
+      var on = type ? state.sourceFilter === type : !state.sourceFilter;
+      var chip = el('button', 'source-chip' + (on ? ' on' : ''));
+      chip.type = 'button';
+      chip.setAttribute('role', 'tab');
+      chip.setAttribute('aria-selected', on ? 'true' : 'false');
+      chip.appendChild(document.createTextNode(label));
+      chip.appendChild(el('span', 'n', String(n)));
+      chip.addEventListener('click', function(){
+        if(state.sourceFilter === type) return;
+        state.sourceFilter = type;
+        render();
+      });
+      sourceStrip.appendChild(chip);
+    }
+    addChip(null, '全部', total);
+    types.forEach(function(t){
+      var sample = null;
+      (digest.groups || []).some(function(g){
+        return (g.items || []).some(function(it){
+          if(itemSourceType(it) === t){ sample = it; return true; }
+          return false;
+        });
+      });
+      addChip(t, sample ? itemSourceLabel(sample) : (SOURCE_FALLBACK_LABELS[t] || t), counts[t]);
+    });
+    sourceBar.hidden = false;
+  }
+
   function renderState(title, lines, extraNode){
+    sourceBar.hidden = true;
     clearNode(view);
     var card = el('div', 'state-card glass');
     card.appendChild(el('h2', null, title));
@@ -647,6 +800,7 @@
       btn.addEventListener('click', function(){
         if(state.selected === digest.date) return;
         state.selected = digest.date;
+        state.sourceFilter = null;
         render();
       });
       dateStrip.appendChild(btn);
@@ -660,6 +814,7 @@
       if(state.digests[i].date === state.selected){ digest = state.digests[i]; break; }
     }
     if(!digest && state.digests.length) digest = state.digests[0];
+    renderSourceBar(digest);
     if(digest) renderDigest(digest);
     else renderState('暂无日报', ['Horizon 每天北京时间 07:00 生成日报，页面会在数据更新后自动显示。']);
   }

@@ -36,6 +36,19 @@ const PROFILE_IDS = new Map([
   ['科技博客', 'tech-blog'],
 ]);
 
+/** Horizon source_type 渠道 -> 页面显示名（仅分渠道，不细分具体媒体） */
+const SOURCE_TYPE_LABELS = new Map([
+  ['hackernews', 'Hacker News'],
+  ['reddit', 'Reddit'],
+  ['rss', 'RSS 媒体'],
+  ['github', 'GitHub'],
+  ['telegram', 'Telegram'],
+  ['twitter', 'X / Twitter'],
+  ['openbb', 'OpenBB'],
+  ['gdelt', 'GDELT'],
+  ['ossinsight', 'OSS Insight'],
+]);
+
 function argValue(name) {
   const i = process.argv.indexOf(name);
   return i !== -1 && process.argv[i + 1] ? process.argv[i + 1] : null;
@@ -107,12 +120,18 @@ function parseHeadingLine(line) {
 
 function parseSourceLine(line) {
   const links = [];
+  // 讨论链接由页面单独渲染，这里从来源文本里整段移除，避免「社区讨论」重复出现
   const text = line.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_m, label, url) => {
     const decoded = decodeEntities(url);
     if (isHttpUrl(decoded)) links.push({ label: cleanText(label), url: decoded });
-    return cleanText(label);
+    return '';
   });
-  return { text: cleanText(text), discussion: links[0] || null };
+  const cleaned = cleanText(text).replace(/\s*·\s*$/, '');
+  // 来源行格式: "<source_type> · <subreddit|feed_name|author> · <时间> [· 讨论]"
+  // 只取首段作为渠道类型（hackernews / rss / reddit / github ...）。
+  const rawType = cleaned.split(' · ')[0].trim().toLowerCase();
+  const type = /^[a-z][a-z0-9_]*$/.test(rawType) ? rawType : '';
+  return { text: cleaned, discussion: links[0] || null, type };
 }
 
 /** 解析单个条目（anchor 之后到下一个 anchor / 分组结束之间的 Markdown） */
@@ -188,6 +207,7 @@ function parseItem(segment, anchorId) {
     }
   }
 
+  const sourceType = sourceLine && sourceLine.type ? sourceLine.type : '';
   return {
     id: anchorId || null,
     title: head.title,
@@ -195,6 +215,8 @@ function parseItem(segment, anchorId) {
     score: head.score,
     content,
     source: sourceLine ? sourceLine.text : '',
+    sourceType: sourceType || 'other',
+    sourceTypeLabel: sourceType ? SOURCE_TYPE_LABELS.get(sourceType) || sourceType : '其他',
     discussion: sourceLine ? sourceLine.discussion : null,
     blocks,
     references,
