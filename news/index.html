@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日速递 · Abto-467</title>
+<meta name="description" content="Abto-467 的每日信息速递 —— 由 Horizon 自动抓取、筛选并生成的中文日报。">
+<meta name="theme-color" content="#f4f6fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232f6bff'/%3E%3C/svg%3E">
+<script>
+(function(){
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem('abto-theme'); } catch(e) {}
+  if(t !== 'dark' && t !== 'light') t = 'light';
+  d.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  :root{
+    --bg:#eceffa;
+    --ink:#15181f;
+    --ink-2:#555c6d;
+    --ink-3:#7f8698;
+
+    --accent:#2f6bff;
+    --accent-2:#00b8a9;
+    --accent-3:#ff6aa8;
+
+    /* 与首页同一套液态玻璃：blur 0，存在感来自冷色边缘光 + 内光晕 + 投影 */
+    --glass-bg:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 46%,rgba(255,255,255,.06));
+    --glass-bg-strong:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
+    --glass-blur:blur(0px) saturate(160%);
+    --glass-shadow:0 18px 46px rgba(38,66,150,.11),
+                   inset 0 18px 32px -24px rgba(255,255,255,.58),
+                   inset 10px 12px 24px -20px rgba(132,178,255,.28);
+    --glass-rim:linear-gradient(140deg,
+      rgba(158,200,255,.40) 0%,
+      rgba(214,234,255,.14) 26%,
+      rgba(255,255,255,.06) 54%,
+      rgba(255,255,255,.10) 78%,
+      rgba(196,222,255,.20) 100%);
+    --glass-inner:inset 0 0 30px -22px rgba(255,255,255,.55),
+                  inset 10px 12px 24px -20px rgba(132,178,255,.28);
+    --glass-glow:0 0 44px rgba(130,180,255,.09),
+                 -10px -12px 30px -26px rgba(132,178,255,.24);
+
+    --line:rgba(21,24,31,.10);
+    --nest:rgba(255,255,255,.26);
+    --nest-line:rgba(158,200,255,.22);
+
+    --radius:24px;
+    --maxw:1040px;
+    --spring:cubic-bezier(.22,1,.36,1);
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b0d14;
+    --ink:#eceffa;
+    --ink-2:#aab3cc;
+    --ink-3:#7c86a4;
+
+    --neon-1:#a06bff;
+    --neon-2:#ff6bd6;
+    --neon-a1:160,107,255;
+    --neon-a2:255,107,214;
+
+    --accent:#a06bff;
+    --accent-2:#ff6bd6;
+    --accent-3:#7b5cff;
+
+    --glass-bg:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 46%,rgba(255,255,255,.06));
+    --glass-bg-strong:linear-gradient(150deg,rgba(255,255,255,.145),rgba(255,255,255,.05) 55%,rgba(255,255,255,.095));
+    --glass-shadow:0 18px 50px rgba(0,0,0,.52),0 2px 10px rgba(0,0,0,.34),
+                   0 0 54px rgba(var(--neon-a1),.16),
+                   inset 0 22px 36px -28px rgba(255,255,255,.18),
+                   var(--glass-inner);
+    --glass-rim:linear-gradient(140deg,
+      rgba(198,170,255,.60) 0%,
+      rgba(214,234,255,.18) 24%,
+      rgba(255,255,255,.07) 52%,
+      rgba(255,170,232,.20) 78%,
+      rgba(255,123,214,.55) 100%);
+    --glass-inner:inset 0 0 30px -22px rgba(255,255,255,.24),
+                  inset 10px 12px 26px -20px rgba(var(--neon-a2),.26);
+    --glass-glow:0 0 34px rgba(var(--neon-a1),.26),
+                 0 0 78px rgba(var(--neon-a2),.14);
+
+    --line:rgba(255,255,255,.10);
+    --nest:rgba(255,255,255,.035);
+    --nest-line:rgba(198,170,255,.16);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+    overflow-x:clip;
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- 背景色块 ---------- */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+  .orb{position:absolute;border-radius:50%;opacity:.55;
+    background:radial-gradient(closest-side,rgba(var(--orb-c),1) 0%,rgba(var(--orb-c),.55) 42%,rgba(var(--orb-c),0) 100%);}
+  .orb.o1{width:520px;height:520px;--orb-c:157,192,255;top:-180px;left:-140px}
+  .orb.o2{width:420px;height:420px;--orb-c:169,236,224;top:40px;right:-120px;opacity:.5}
+  .orb.o3{width:480px;height:480px;--orb-c:203,194,255;bottom:-160px;left:8%;opacity:.46}
+  .orb.o4{width:360px;height:360px;--orb-c:166,196,255;top:52%;right:6%;opacity:.4}
+  [data-theme="dark"] .orb{opacity:.5}
+  [data-theme="dark"] .orb.o1{--orb-c:123,60,255}
+  [data-theme="dark"] .orb.o2{--orb-c:74,107,255;opacity:.4}
+  [data-theme="dark"] .orb.o3{--orb-c:160,75,255}
+  [data-theme="dark"] .orb.o4{--orb-c:196,75,255;opacity:.34}
+
+  /* ---------- 玻璃基类 ---------- */
+  .glass{
+    position:relative;
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:var(--glass-blur);
+    backdrop-filter:var(--glass-blur);
+    box-shadow:var(--glass-shadow);
+    border-radius:var(--radius);
+  }
+  .glass::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    padding:1px;background:var(--glass-rim);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
+  .glass>*{position:relative;z-index:1}
+
+  /* ---------- 顶部胶囊 ---------- */
+  header{position:sticky;top:0;z-index:60;padding:16px 0;pointer-events:none}
+  header .wrap{pointer-events:none}
+  nav{
+    pointer-events:auto;position:relative;
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:999px;overflow:hidden;
+    background:var(--glass-bg-strong);
+    -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    box-shadow:0 12px 34px rgba(38,66,150,.10),var(--glass-glow),var(--glass-inner);
+  }
+  nav::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    padding:1px;background:var(--glass-rim);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
+  nav>*{position:relative;z-index:1}
+  .logo{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    padding:7px 10px;border-radius:999px;font-size:15px;font-weight:650;letter-spacing:-.1px;
+  }
+  .logo i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));flex:none}
+  .nav-crumb{font-size:13px;color:var(--ink-3);padding-left:4px;white-space:nowrap}
+  .nav-crumb::before{content:"/";margin-right:10px;opacity:.5}
+  .nav-tools{margin-left:auto;display:flex;gap:8px;flex:none}
+  .tool-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
+    color:var(--ink-2);background:rgba(255,255,255,.28);
+    box-shadow:var(--glass-inner),0 6px 18px rgba(38,66,150,.10);
+    text-decoration:none;
+    transition:transform .3s var(--spring),color .25s var(--ease),background .25s var(--ease);
+  }
+  .tool-btn:hover{color:var(--accent);transform:translateY(-1px)}
+  .tool-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ico-sun{display:none}
+  [data-theme="dark"] .ico-sun{display:block}
+  [data-theme="dark"] .ico-moon{display:none}
+  [data-theme="dark"] .tool-btn{background:rgba(255,255,255,.07);box-shadow:var(--glass-inner),0 8px 22px rgba(0,0,0,.35)}
+
+  /* ---------- 页面头部 ---------- */
+  .news-hero{padding:58px 0 26px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11.5px;font-weight:650;letter-spacing:.18em;color:var(--ink-3);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;border-radius:1px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .news-title{font-size:clamp(2.1rem,5vw,3rem);font-weight:700;letter-spacing:-1.4px;line-height:1.16}
+  .news-lead{margin-top:12px;color:var(--ink-2);font-size:14.5px;line-height:1.8;max-width:58ch}
+
+  /* ---------- 日期条 ---------- */
+  .news-bar{
+    display:flex;align-items:center;gap:12px;
+    padding:8px 10px 8px 12px;border-radius:18px;
+    margin-bottom:26px;min-width:0;
+  }
+  .date-strip{
+    display:flex;gap:4px;flex:1;min-width:0;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .date-strip::-webkit-scrollbar{display:none}
+  .date-chip{
+    flex:none;border:0;background:transparent;color:var(--ink-2);
+    padding:8px 14px;border-radius:999px;
+    font:inherit;font-size:13px;line-height:1.4;white-space:nowrap;cursor:pointer;
+    transition:color .25s var(--ease),background .25s var(--ease);
+  }
+  .date-chip:hover{color:var(--ink);background:rgba(47,107,255,.07)}
+  .date-chip.on{color:#fff;background:#161a22;box-shadow:0 8px 20px rgba(22,26,34,.22)}
+  [data-theme="dark"] .date-chip.on{
+    color:#150f26;font-weight:650;
+    background:linear-gradient(135deg,#c7a6ff,#ff9be3);
+    box-shadow:0 8px 22px rgba(160,107,255,.28);
+  }
+  .date-chip .today-mark{margin-left:5px;font-size:11px;opacity:.7}
+  .news-meta{
+    flex:none;font-size:12px;color:var(--ink-3);padding-right:6px;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- 日报头部 ---------- */
+  .digest-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;margin:4px 4px 22px;
+  }
+  .digest-kicker{font-size:11.5px;font-weight:650;letter-spacing:.14em;color:var(--ink-3)}
+  .digest-day{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:680;letter-spacing:-.6px;line-height:1.3;margin-top:4px}
+  .digest-overview{color:var(--ink-2);font-size:13.5px;max-width:50ch}
+
+  /* ---------- 分组 ---------- */
+  .group{margin-bottom:34px}
+  .group-head{display:flex;align-items:center;gap:10px;margin:0 4px 14px}
+  .group-dot{width:9px;height:9px;border-radius:50%;background:var(--group-c,var(--accent));flex:none;
+    box-shadow:0 0 0 4px rgba(158,200,255,.16)}
+  .group-head h3{font-size:16.5px;font-weight:650;letter-spacing:-.2px;white-space:nowrap}
+  .group-count{font-size:12px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .group-head::after{content:"";flex:1;height:1px;min-width:20px;background:linear-gradient(90deg,var(--line),transparent)}
+  .group[data-group="tech-news"]{--group-c:#2f6bff}
+  .group[data-group="engineering-news"]{--group-c:#0e9e8a}
+  .group[data-group="finance-news"]{--group-c:#5b6fd6}
+  .group[data-group="tech-blog"]{--group-c:#7b61d9}
+  [data-theme="dark"] .group[data-group="tech-news"]{--group-c:#8fa8ff}
+  [data-theme="dark"] .group[data-group="engineering-news"]{--group-c:#56d9c6}
+  [data-theme="dark"] .group[data-group="finance-news"]{--group-c:#9ba6ff}
+  [data-theme="dark"] .group[data-group="tech-blog"]{--group-c:#c39bff}
+
+  /* ---------- 条目卡片 ---------- */
+  .item{padding:20px 22px 18px;border-radius:20px;margin-bottom:14px;overflow:hidden}
+  .item-head{display:flex;align-items:flex-start;gap:12px}
+  .item-index{
+    flex:none;min-width:22px;padding-top:4px;
+    font-size:12px;font-weight:650;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+  .item-title{flex:1;min-width:0;font-size:16.5px;font-weight:650;line-height:1.5;letter-spacing:-.15px;overflow-wrap:anywhere}
+  .item-title a{
+    text-decoration:none;
+    background-image:linear-gradient(90deg,var(--accent),var(--accent-2));
+    background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;
+    transition:background-size .35s var(--ease);
+  }
+  .item-title a:hover{background-size:100% 1.5px}
+  .score{
+    flex:none;display:inline-flex;align-items:center;gap:3px;
+    padding:3px 9px 3px 8px;border-radius:999px;
+    font-size:12px;font-weight:650;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;line-height:1.5;
+    background:rgba(47,107,255,.065);
+    border:1px solid rgba(158,200,255,.30);
+  }
+  .score .star{font-size:11px;line-height:1;opacity:.75;transform:translateY(-.5px)}
+  [data-theme="dark"] .score{background:rgba(160,107,255,.12);border-color:rgba(198,170,255,.24);color:var(--ink)}
+
+  .content{
+    margin:8px 0 0 34px;color:var(--ink-2);
+    font-size:14.5px;line-height:1.82;white-space:pre-line;overflow-wrap:anywhere;
+  }
+  .source{
+    display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;
+    margin:10px 0 0 34px;font-size:12px;color:var(--ink-3);line-height:1.6;
+  }
+  .source a{color:var(--accent);text-decoration:none}
+  .source a:hover{text-decoration:underline}
+
+  .blocks{display:flex;flex-direction:column;gap:8px;margin:12px 0 0 34px}
+  details{position:relative}
+  details.block{
+    border-radius:14px;background:var(--nest);
+    border:1px solid var(--nest-line);
+  }
+  details.block summary{
+    display:flex;align-items:center;gap:8px;
+    padding:9px 14px;cursor:pointer;list-style:none;
+    font-size:12.5px;font-weight:620;color:var(--ink-2);user-select:none;
+  }
+  details.block summary::-webkit-details-marker{display:none}
+  details.block summary::before{
+    content:"";width:6px;height:6px;flex:none;
+    border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(-45deg);opacity:.6;
+    transition:transform .25s var(--ease);
+  }
+  details.block[open] summary::before{transform:rotate(45deg)}
+  details.block .block-body{
+    padding:0 14px 12px 28px;color:var(--ink-2);
+    font-size:13.5px;line-height:1.78;white-space:pre-line;overflow-wrap:anywhere;
+  }
+
+  details.references{margin:10px 0 0 34px;font-size:12.5px;color:var(--ink-3)}
+  details.references summary{
+    cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;
+    padding:3px 0;user-select:none;
+  }
+  details.references summary::-webkit-details-marker{display:none}
+  details.references summary::before{
+    content:"";width:5px;height:5px;flex:none;
+    border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;
+    transform:rotate(-45deg);opacity:.6;transition:transform .25s var(--ease);
+  }
+  details.references[open] summary::before{transform:rotate(45deg)}
+  details.references ul{margin:6px 0 2px;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+  details.references li{line-height:1.65;overflow-wrap:anywhere}
+  details.references a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  details.references a:hover{color:var(--accent);border-color:var(--accent)}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0 34px}
+  .tag{
+    font-size:11.5px;line-height:1.5;color:var(--ink-3);
+    padding:2px 9px;border-radius:999px;
+    background:rgba(47,107,255,.055);
+    border:1px solid rgba(158,200,255,.20);
+  }
+  [data-theme="dark"] .tag{background:rgba(160,107,255,.10);border-color:rgba(198,170,255,.16)}
+
+  /* ---------- 状态卡片 ---------- */
+  .state-card{padding:28px 26px;border-radius:20px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+  .state-card h2{font-size:17px;font-weight:650;color:var(--ink);margin-bottom:8px;letter-spacing:-.2px}
+  .state-card p{margin-bottom:6px}
+  .state-card p:last-child{margin-bottom:0}
+  .state-card a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  .state-card a:hover{border-color:var(--accent)}
+  .state-card .empty-msg{white-space:pre-line;color:var(--ink-2);font-size:13.5px;margin-top:10px}
+  .state-card code{
+    font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.5px;
+    padding:2px 6px;border-radius:6px;background:rgba(47,107,255,.07);color:var(--ink-2);
+  }
+
+  /* ---------- 页脚 ---------- */
+  .news-footer{padding:44px 0 56px;text-align:center;color:var(--ink-3);font-size:12px;line-height:2}
+  .news-footer a{color:var(--ink-2);text-decoration:none}
+  .news-footer a:hover{color:var(--accent)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .news-hero{padding:38px 0 20px}
+    .news-lead{font-size:13.5px}
+    .nav-crumb{display:none}
+    .news-meta{display:none}
+    .news-bar{padding:6px 8px}
+    .item{padding:16px 16px 14px;border-radius:18px}
+    .item-head{gap:10px}
+    .item-title{font-size:15.5px}
+    .content,.source,.blocks,.tags,details.references{margin-left:0}
+    .content{margin-top:10px}
+    .blocks{margin-top:10px}
+    .state-card{padding:22px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="orb o1"></span>
+  <span class="orb o2"></span>
+  <span class="orb o3"></span>
+  <span class="orb o4"></span>
+</div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="../"><i></i>Abto-467</a>
+      <span class="nav-crumb">每日速递</span>
+      <div class="nav-tools">
+        <a class="tool-btn" href="../" aria-label="返回主页" title="返回主页">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M9.6 20.6v-6.2h4.8v6.2"/></svg>
+        </a>
+        <button class="tool-btn" id="btnTheme" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="news-hero">
+    <p class="eyebrow">DAILY BRIEFING</p>
+    <h1 class="news-title">每日速递</h1>
+    <p class="news-lead">Horizon 每天从科技、机械与工科、财经与技术博客中筛选值得读的内容，浓缩成一份中文日报。</p>
+  </section>
+
+  <section class="news-bar glass" aria-label="日报日期与更新信息">
+    <div class="date-strip" id="dateStrip" role="tablist" aria-label="选择日期"></div>
+    <div class="news-meta" id="newsMeta"></div>
+  </section>
+
+  <div id="digestView" aria-live="polite">
+    <div class="state-card glass">正在加载日报…</div>
+  </div>
+</main>
+
+<footer class="news-footer">
+  <div class="wrap">
+    <p>数据来自 <a href="https://github.com/abto-467/horizon" target="_blank" rel="noopener noreferrer">abto-467/horizon</a> · 每日自动生成</p>
+    <p><a href="../">← 返回主页</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 主题 ---------- */
+  var THEME_KEY = 'abto-theme';
+  var btnTheme = document.getElementById('btnTheme');
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch(e) {}
+  }
+  if(btnTheme){
+    btnTheme.addEventListener('click', function(){
+      var cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* ---------- 工具 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function safeUrl(value){
+    if(!value) return null;
+    try {
+      var u = new URL(String(value), location.href);
+      if(u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+      return u.href;
+    } catch(e){ return null; }
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  var WEEKDAYS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+  function parseYMD(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if(!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function formatDayHeading(s){
+    var d = parseYMD(s);
+    if(!d) return s || '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 · ' + WEEKDAYS[d.getDay()];
+  }
+  function formatChip(s, isToday){
+    var d = parseYMD(s);
+    if(!d) return s || '';
+    if(isToday) return '今天';
+    var now = new Date();
+    var sameYear = d.getFullYear() === now.getFullYear();
+    return (sameYear ? '' : d.getFullYear() + '年') + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  function formatUpdated(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  var state = { digests: [], selected: null };
+  var dateStrip = $('dateStrip');
+  var newsMeta = $('newsMeta');
+  var view = $('digestView');
+
+  function clearNode(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+
+  /* ---------- 条目渲染 ---------- */
+  function buildItem(item, num){
+    var card = el('article', 'item glass');
+    var head = el('div', 'item-head');
+    head.appendChild(el('span', 'item-index', pad2(num)));
+
+    var h = el('h3', 'item-title');
+    var url = safeUrl(item.url);
+    if(url){
+      var a = el('a', null, item.title || '未命名');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      h.appendChild(a);
+    } else {
+      h.textContent = item.title || '未命名';
+    }
+    head.appendChild(h);
+
+    if(typeof item.score === 'number' && isFinite(item.score)){
+      var badge = el('span', 'score');
+      badge.title = '重要性评分（满分 10）';
+      badge.appendChild(el('span', 'star', '★'));
+      badge.appendChild(el('span', null, (Math.round(item.score * 10) / 10).toString()));
+      head.appendChild(badge);
+    }
+    card.appendChild(head);
+
+    if(item.content) card.appendChild(el('p', 'content', item.content));
+
+    if(item.source){
+      var src = el('p', 'source');
+      src.appendChild(el('span', null, item.source));
+      var du = item.discussion ? safeUrl(item.discussion.url) : null;
+      if(du){
+        src.appendChild(el('span', null, '·'));
+        var dl = el('a', null, (item.discussion.label || '讨论') + ' ↗');
+        dl.href = du;
+        dl.target = '_blank';
+        dl.rel = 'noopener noreferrer';
+        src.appendChild(dl);
+      }
+      card.appendChild(src);
+    }
+
+    if(item.blocks && item.blocks.length){
+      var blocks = el('div', 'blocks');
+      item.blocks.forEach(function(b){
+        var det = el('details', 'block');
+        det.appendChild(el('summary', null, b.title || '展开'));
+        det.appendChild(el('div', 'block-body', b.content || ''));
+        blocks.appendChild(det);
+      });
+      card.appendChild(blocks);
+    }
+
+    if(item.references && item.references.length){
+      var rdet = el('details', 'references');
+      rdet.appendChild(el('summary', null, '参考链接（' + item.references.length + '）'));
+      var ul = el('ul');
+      item.references.forEach(function(r){
+        var li = el('li');
+        var ru = safeUrl(r.url);
+        if(ru){
+          var ra = el('a', null, r.title || ru);
+          ra.href = ru;
+          ra.target = '_blank';
+          ra.rel = 'noopener noreferrer';
+          li.appendChild(ra);
+        } else {
+          li.textContent = r.title || '';
+        }
+        ul.appendChild(li);
+      });
+      rdet.appendChild(ul);
+      card.appendChild(rdet);
+    }
+
+    if(item.tags && item.tags.length){
+      var tags = el('div', 'tags');
+      item.tags.forEach(function(t){ tags.appendChild(el('span', 'tag', '#' + t)); });
+      card.appendChild(tags);
+    }
+
+    return card;
+  }
+
+  /* ---------- 日报渲染 ---------- */
+  function renderDigest(digest){
+    clearNode(view);
+    var head = el('div', 'digest-head');
+    var left = el('div');
+    var d = parseYMD(digest.date);
+    var year = d ? d.getFullYear() : '';
+    left.appendChild(el('p', 'digest-kicker', (year ? year + ' · ' : '') + 'HORIZON DAILY'));
+    left.appendChild(el('h2', 'digest-day', formatDayHeading(digest.date)));
+    head.appendChild(left);
+    if(digest.overview) head.appendChild(el('p', 'digest-overview', digest.overview));
+    view.appendChild(head);
+
+    if(digest.empty){
+      var empty = el('div', 'state-card glass');
+      empty.appendChild(el('h2', null, '今日暂无达到阈值的条目'));
+      if(digest.emptyMessage) empty.appendChild(el('p', 'empty-msg', digest.emptyMessage));
+      view.appendChild(empty);
+      return;
+    }
+
+    (digest.groups || []).forEach(function(group){
+      var sec = el('section', 'group');
+      if(group.id) sec.setAttribute('data-group', group.id);
+      var ghead = el('div', 'group-head');
+      ghead.appendChild(el('span', 'group-dot'));
+      ghead.appendChild(el('h3', null, group.name || '未分组'));
+      ghead.appendChild(el('span', 'group-count', (group.items ? group.items.length : 0) + ' 条'));
+      sec.appendChild(ghead);
+
+      (group.items || []).forEach(function(item, i){
+        sec.appendChild(buildItem(item, i + 1));
+      });
+      view.appendChild(sec);
+    });
+  }
+
+  function renderState(title, lines, extraNode){
+    clearNode(view);
+    var card = el('div', 'state-card glass');
+    card.appendChild(el('h2', null, title));
+    (lines || []).forEach(function(line){
+      card.appendChild(el('p', null, line));
+    });
+    if(extraNode) card.appendChild(extraNode);
+    view.appendChild(card);
+  }
+
+  function renderDateStrip(){
+    clearNode(dateStrip);
+    var today = todayStr();
+    state.digests.forEach(function(digest){
+      var isOn = digest.date === state.selected;
+      var btn = el('button', 'date-chip' + (isOn ? ' on' : ''));
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+      btn.appendChild(document.createTextNode(formatChip(digest.date, digest.date === today)));
+      if(digest.date === today) btn.appendChild(el('span', 'today-mark', '·'));
+      btn.addEventListener('click', function(){
+        if(state.selected === digest.date) return;
+        state.selected = digest.date;
+        render();
+      });
+      dateStrip.appendChild(btn);
+    });
+  }
+
+  function render(){
+    renderDateStrip();
+    var digest = null;
+    for(var i = 0; i < state.digests.length; i++){
+      if(state.digests[i].date === state.selected){ digest = state.digests[i]; break; }
+    }
+    if(!digest && state.digests.length) digest = state.digests[0];
+    if(digest) renderDigest(digest);
+    else renderState('暂无日报', ['Horizon 每天北京时间 07:00 生成日报，页面会在数据更新后自动显示。']);
+  }
+
+  /* ---------- 加载 ---------- */
+  function load(){
+    fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data){
+        state.digests = (data && Array.isArray(data.digests)) ? data.digests : [];
+        state.selected = state.digests.length ? state.digests[0].date : null;
+        if(state.digests.length){
+          newsMeta.textContent = state.digests.length + ' 期 · 更新于 ' + formatUpdated(data.updated_at);
+          render();
+        } else {
+          newsMeta.textContent = '';
+          renderState(
+            '暂无日报',
+            [
+              'Horizon 每天北京时间 07:00 自动生成日报，首次启用需要在数据仓库手动运行一次工作流。',
+              '页面在数据更新后会自动显示最新一期。'
+            ],
+            (function(){
+              var p = el('p');
+              var a = el('a', null, '打开 abto-467/horizon 的 Actions 页面 ↗');
+              a.href = 'https://github.com/abto-467/horizon/actions';
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              p.appendChild(a);
+              return p;
+            })()
+          );
+        }
+      })
+      .catch(function(err){
+        newsMeta.textContent = '';
+        renderState('日报数据加载失败', [
+          '错误信息：' + (err && err.message ? err.message : '未知错误'),
+          '请稍后刷新重试；若持续失败，请检查 news/data.json 是否存在。'
+        ]);
+      });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

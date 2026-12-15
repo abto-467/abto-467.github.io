@@ -1,0 +1,47 @@
+name: Update News Data
+
+on:
+  schedule:
+    # 00:10 UTC = 08:10 Asia/Shanghai (Horizon runs at 23:00 UTC = 07:00 CST)
+    # A second run at 09:40 CST catches days when the Horizon job is delayed.
+    - cron: '10 0 * * *'
+    - cron: '40 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news-data
+  cancel-in-progress: false
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout personal site
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build news/data.json from Horizon summaries
+        run: node scripts/update_news.mjs
+
+      - name: Commit data changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news/data.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            DAY="$(TZ=Asia/Shanghai date +'%Y-%m-%d')"
+            git commit -m "news: update daily digest data ${DAY}"
+            git push
+          fi
